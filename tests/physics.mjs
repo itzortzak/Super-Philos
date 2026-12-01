@@ -62,3 +62,24 @@ let cleared=false;
 for(let i=0;i<85;i++){state.keys.jump=i>=6&&i<=10;advanceHero(1);if(state.hero.x>gap.x+gap.w+38){cleared=true;break;}}
 assert.ok(cleared,'the 114-unit gap must be jumpable');
 console.log('Physics checks: 120 stages, 3 settings, 114-unit gaps, elevated landings, flying patrols — passed.');
+// Αυτόματη διέλευση όλων των πυλών, με διαφορετικούς χρόνους καρέ.
+const autoGame = new Function(`const GROUND=354,HEIGHT=440;const $=()=>({textContent:'',style:{}});
+${defs}
+${segment}
+let opened=0;function showQuestion(){opened++;state.mode='question';}
+function updateHud(){} function saveCampaign(){} function gameOver(){throw Error('automatic defeat');}
+${physics}
+state.cfg={difficulty:'normal',controlMode:'auto'};state.questions=Array.from({length:956},(_,i)=>({id:i}));return {state,getSegment,advanceHero,loseLife,opened:()=>opened};`);
+for(const difficulty of ['easy','normal','hard']){
+ const {state,getSegment,advanceHero,loseLife,opened}=autoGame();state.cfg.difficulty=difficulty;
+ state.keys={left:true,jump:true};
+ for(let q=0;q<956;q++){
+  state.qid=q;if(q%8===0)getSegment(q);state.mode='running';let i=0;
+  loseLife('test',state.hero.x,'enemy');assert.equal(state.lives,7);
+  while(state.mode==='running'&&i++<1000){advanceHero([.25,1,3][i%3]);assert.ok(state.hero.y+state.hero.h<=354.01);}
+  assert.equal(state.mode,'question');assert.equal(opened(),q+1);assert.equal(state.hero.y+state.hero.h,state.gates[q%8].y);
+ }
+ state.qid=956;state.mode='running';for(let i=0;i<1000&&state.hero.x<state.finishX;i++)advanceHero(1);
+ assert.equal(state.hero.x,state.finishX);
+}
+console.log('PASS: 2868 guided gates across 3 difficulty settings, no life loss, final flag reached.');

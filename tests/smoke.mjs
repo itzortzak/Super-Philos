@@ -4,8 +4,8 @@ import vm from 'node:vm';
 
 const html = readFileSync('index.html','utf8');
 const version = readFileSync('VERSION','utf8').trim();
-assert.equal(version,'3.5');
-assert.match(html, /v3\.5/);
+assert.equal(version,'3.6');
+assert.match(html, /v3\.6/);
 assert.doesNotMatch(html, / • χωρίς δυϊκό/);
 assert.match(html, /function difficultyBand\(x\)/);
 assert.match(html, /function selectProgressiveQuestions\(/);

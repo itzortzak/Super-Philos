@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the specific archived release."
+type: software
+title: "Super Φιλόλογος"
+authors:
+  - family-names: "Tzortzakakis"
+    given-names: "Ioannis"
+abstract: "Educational platform game for Ancient Greek verb morphology and conjugation practice."
+repository-code: "https://github.com/itzortzak/Super-Philos"
+keywords:
+  - "Ancient Greek"
+  - "morphology"
+  - "game-based learning"

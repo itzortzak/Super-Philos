@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite the specific archived release."
 type: software
+version: "3.7"
 title: "Super Φιλόλογος"
 authors:
   - family-names: "Tzortzakakis"

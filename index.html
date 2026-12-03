@@ -26,6 +26,9 @@
 .subheading{font-size:12px;color:#bdcedd;margin-top:3px}
 @media(max-width:750px){.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.field.widefield{grid-column:span 2}}
 @media(max-width:520px){.fields{grid-template-columns:1fr}.field.widefield{grid-column:span 1}}
+
+#questionLayer .ribbon{border-inline-start:4px solid var(--mint);padding-inline-start:10px}
+#questionLayer .greek{font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -807,10 +810,12 @@ function draw(t){
  for(let i=Math.max(0,state.qid-state.segmentStart);i<state.gateX.length;i++){
   const x=state.gateX[i]-cam;if(x<-80||x>WIDTH+80)continue;
   const g=state.gates[i],gy=g.y;
+  const gateVerb=state.questions[state.segmentStart+i]?.x?.verb;const gateColor=gateVerb==='εἰμί'?'#d4c2fc':gateVerb==='λύω'?'#a7ebc7':gateVerb==='γίγνομαι'?'#fbd0a0':'#fcdb83';
   ctx.fillStyle=scene.kind==='night'?'#536079':'#304b6f';ctx.fillRect(x-21,gy-120,12,120);ctx.fillRect(x+24,gy-120,12,120);
   ctx.fillStyle=scene.stone;ctx.fillRect(x-26,gy-126,67,12);
-  ctx.fillStyle=g.upper?'#9fe8f4':'#fcdb83';ctx.fillRect(x-17,gy-113,55,68);ctx.strokeStyle='#a1703b';ctx.strokeRect(x-17,gy-113,55,68);
-  ctx.fillStyle='#a4763f';ctx.font='bold 23px Georgia';ctx.fillText('?',x+1,gy-70);
+  ctx.fillStyle=gateColor;ctx.fillRect(x-17,gy-113,55,68);ctx.strokeStyle='#a1703b';ctx.strokeRect(x-17,gy-113,55,68);
+  ctx.fillStyle='#24344b';ctx.font='bold 12px Georgia';ctx.fillText(gateVerb||'?',x-12,gy-80,45);
+  if(g.upper){ctx.fillStyle='#1d526c';ctx.fillRect(x-17,gy-113,55,5);}
   ctx.fillStyle='#102a47';ctx.font='bold 12px system-ui';ctx.fillText('ΠΥΛΗ '+(state.segmentStart+i+1),x-21,gy-136);
   if(g.upper&&state.cfg?.controlMode!=='auto'){ctx.fillStyle='#fdf0ae';ctx.font='bold 15px system-ui';ctx.fillText('↑ ΠΗΔΗΞΕ',x-37,GROUND-41);}
  }

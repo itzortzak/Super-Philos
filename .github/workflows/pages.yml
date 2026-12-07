@@ -57,7 +57,7 @@ jobs:
         run: |
           set -euo pipefail
           version="$(cat VERSION)"
-          zip -9 "Super_Philos_v${version}_complete.zip" index.html README.md RELEASE_NOTES.md PHILOLOGICAL_AUDIT.md morphology_audit.csv VERSION tests/smoke.mjs tests/physics.mjs tests/grammar-description.mjs tests/lives.mjs tests/browser.mjs
+          zip -9 "Super_Philos_v${version}_complete.zip" index.html CITATION.cff README.md RELEASE_NOTES.md PHILOLOGICAL_AUDIT.md morphology_audit.csv VERSION tests/smoke.mjs tests/physics.mjs tests/grammar-description.mjs tests/lives.mjs tests/browser.mjs
 
       - name: Publish GitHub Release and version tag
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -71,5 +71,6 @@ jobs:
           if gh release view "$version" >/dev/null 2>&1; then
             echo "::notice::Release $version already exists; bump VERSION and update RELEASE_NOTES.md before publishing a new version."
           else
-            gh release create "$version" "$archive" --target "$GITHUB_SHA" --title "Super Φιλόλογος $version" --notes-file RELEASE_NOTES.md --latest
+            sed '/^---$/,$d' RELEASE_NOTES.md > /tmp/super-philos-release-notes.md
+            gh release create "$version" "$archive" --target "$GITHUB_SHA" --title "Super Φιλόλογος $version" --notes-file /tmp/super-philos-release-notes.md --latest
           fi

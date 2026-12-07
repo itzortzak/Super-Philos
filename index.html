@@ -88,6 +88,9 @@
 .teacher-objective{line-height:1.55;color:var(--ink)}
 .teacher-score{font-size:clamp(22px,4vw,32px);font-weight:750;color:var(--mint)}
 .choice.selected{border:3px solid var(--gold);background:#34516b}
+body.teacher-question .shell{visibility:hidden}
+#endLayer.teacher-results .resultnum:has(#resScore),#endLayer.teacher-results .resultnum:has(#resGates),#endLayer.teacher-results .resultnum:has(#resLives),#endLayer.teacher-results .resultnum:has(#resEnemyHits),#endLayer.teacher-results .resultnum:has(#resFalls),#endLayer.teacher-results .resultnum:has(#resPlay),#endLayer.teacher-results .resultnum:has(#resTotal){display:none}
+@media print{body.teacher-print #teacherPrint{display:none!important}}
 @media print{
  body.teacher-print{background:white!important;color:black!important}
  body.teacher-print .shell,body.teacher-print .app-citation,body.teacher-print .overlay:not(#endLayer){display:none!important}
@@ -596,7 +599,7 @@ window.addEventListener('keydown',e=>{
  if(e.shiftKey&&(current===first||!items.includes(current))){e.preventDefault();last.focus();}
  else if(!e.shiftKey&&(current===last||!items.includes(current))){e.preventDefault();first.focus();}
 },true);
-function setMode(m){state.mode=m;clearControls();
+function setMode(m){state.mode=m;clearControls();document.body.classList.toggle('teacher-question',m==='question'&&!!state.cfg?.teacher);
  const practice=state.cfg?.controlMode==='practice';
  const auto=state.cfg?.controlMode==='auto';
  if(m==='running'||m==='question')$('controlModeSel').value=practice?'practice':auto?'auto':'manual';
@@ -856,7 +859,7 @@ function startTeacher(){
 function teacherGrade(){return state.questions.length?Math.round(state.right/state.questions.length*200)/10:0;}
 function renderTeacherReport(){
  const teacher=!!state.cfg?.teacher;
- $('teacherReport').hidden=!teacher;$('againBtn').hidden=teacher;
+ $('teacherReport').hidden=!teacher;$('againBtn').hidden=teacher;$('endLayer').classList.toggle('teacher-results',teacher);
  // Separate classroom sessions from personal adaptive exercises.
  if(teacher){
   $('retryMistakesBtn').hidden=true;$('adaptiveEndBtn').hidden=true;
@@ -864,7 +867,7 @@ function renderTeacherReport(){
   $('teacherReportScore').textContent=state.right+'/'+state.questions.length+' σωστές · '+teacherGrade().toLocaleString('el-GR',{minimumFractionDigits:1,maximumFractionDigits:1})+'/20';
   $('teacherReportNote').textContent='Ισότιμη μοριοδότηση ανά ερώτηση, χωρίς επιβράβευση ταχύτητας. Η αναφορά αφορά αυτή τη συνεδρία, δεν αποτελεί σταθμισμένο τεστ και δεν αποθηκεύεται στο προσωπικό ιστορικό.';
   $('endTitle').textContent=state.cfg.assessment?'Ολοκλήρωση αξιολόγησης':'Ολοκλήρωση διδακτικής εξάσκησης';
-  $('resControlMode').textContent=state.cfg.assessment?'Αξιολόγηση':'Διδακτική εξάσκηση';
+  $('resControlMode').textContent=state.cfg.assessment?'Αξιολόγηση':'Διδακτική εξάσκηση';$('endRibbon').textContent='ΔΙΔΑΚΤΙΚΗ ΣΥΝΕΔΡΙΑ';$('endMessage').textContent='Απαντήθηκαν '+state.history.length+' από '+state.questions.length+' ερωτήσεις.';
   $('resScore').textContent=teacherGrade().toLocaleString('el-GR',{minimumFractionDigits:1,maximumFractionDigits:1})+'/20';
  }
 }

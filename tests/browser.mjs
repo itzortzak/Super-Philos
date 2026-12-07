@@ -105,6 +105,42 @@ try{
  assert.deepEqual(await page.evaluate(()=>learningTotalsFor(cumulativeEntries())),{attempts:16,correct:15});
  await page.once('dialog',d=>d.accept());await click('learningClear');assert.match(await page.locator('#learningRows').textContent(),/Δεν υπάρχουν/);
  await page.reload();await visible('startLayer');assert.equal(await page.evaluate(()=>Object.keys(learningItems).length),0);
+ // Teacher scenarios: feedback-free assessment, equal weights, local-history separation.
+ await click('teacherBtn');await assertModal('teacherLayer');await assertFocus('teacherTitle');
+ assert.equal(await page.locator('#teacherScenario option').count(),9);
+ await page.keyboard.press('Escape');await assertFocus('teacherBtn');
+ await click('teacherBtn');await select('teacherScenario','first');await select('teacherMode','assessment');await select('teacherCount','8');await select('teacherTask','form');
+ assert.match(await page.locator('#teacherAvailability').textContent(),/8 από 8/);
+ const savedBefore=await page.evaluate(()=>localStorage.getItem(SAVE_KEY));
+ await click('teacherStart');await assertModal('questionLayer');assert.equal(await page.evaluate(()=>state.cfg.teacher&&state.cfg.assessment),true);
+ assert.equal(await page.locator('.shell').isVisible(),false);
+ assert.equal(await page.locator('#qSessionStats').textContent(),'Απαντημένες: 0/8');
+ const questionIds=await page.evaluate(()=>state.questions.map(q=>q.x._id));assert.equal(new Set(questionIds).size,8);
+ for(let i=0;i<8;i++){
+  await answer(i!==0);
+  assert.equal(await page.locator('#qOptions .correct,#qOptions .wrong').count(),0);
+  assert.equal(await page.locator('#qOptions .selected').count(),1);
+  assert.match(await page.locator('#qFeedback').textContent(),/καταγράφηκε/);
+  assert.doesNotMatch(await page.locator('#qSessionStats').textContent(),/Σωστές/);
+  await click('nextBtn');
+ }
+ await visible('endLayer');await assertModal('endLayer');
+ assert.equal(await page.locator('#teacherReport').isVisible(),true);assert.match(await page.locator('#teacherReportScore').textContent(),/7\/8 σωστές · 17,5\/20/);
+ assert.equal(await page.locator('#retryMistakesBtn').isVisible(),false);assert.equal(await page.locator('#adaptiveEndBtn').isVisible(),false);assert.equal(await page.locator('#againBtn').isVisible(),false);
+ assert.equal(await page.locator('#resLives').isVisible(),false);
+ assert.deepEqual(await page.evaluate(()=>learningTotalsFor(cumulativeEntries())),{attempts:0,correct:0});
+ assert.equal(await page.evaluate(()=>localStorage.getItem(SAVE_KEY)),savedBefore);
+ const dlPromise=page.waitForEvent('download');await click('csvBtn');const dl=await dlPromise;
+ assert.equal(dl.suggestedFilename(),'super-filologos-didaktiki-synedria.csv');
+ const csv=readFileSync(await dl.path(),'utf8');assert.match(csv,/17,5/);assert.match(csv,/Σωστή απάντηση/);assert.doesNotMatch(csv,/Ζωές/);
+ await page.evaluate(()=>{window.print=()=>{window.printChecked=document.body.classList.contains('teacher-print')&&!document.getElementById('reviewSection').hidden;};});
+ await click('teacherPrint');assert.equal(await page.evaluate(()=>window.printChecked),true);
+ // Guided mode returns feedback immediately and still does not update the personal history.
+ await click('endMenuBtn');await click('teacherBtn');await select('teacherMode','guided');await click('teacherStart');await answer(false);
+ assert.match(await page.locator('#qFeedback').textContent(),/Σωστή απάντηση/);
+ assert.equal(await page.locator('#qOptions .wrong').count(),1);
+ assert.deepEqual(await page.evaluate(()=>learningTotalsFor(cumulativeEntries())),{attempts:0,correct:0});
+ await page.once('dialog',d=>d.accept());await click('questionMenuBtn');await visible('startLayer');
  assert.deepEqual(errors,[]);
- console.log('PASS: mobile viewport, direct practice, retry, checkpoint reload, manual movement, automatic movement, learning analytics, adaptive filters, local history and deletion.');
+ console.log('PASS: mobile viewport, direct practice, retry, checkpoint reload, manual movement, automatic movement, learning analytics, adaptive filters, local history and deletion, teacher scenarios, assessment scoring, privacy, CSV and print preparation.');
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}

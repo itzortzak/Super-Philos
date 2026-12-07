@@ -75,11 +75,11 @@
 <div class="field"><label for="caseSel">Πτώση μετοχής</label><select id="caseSel"><option value="all">Όλες οι πτώσεις</option><option>Ονομαστική</option><option>Γενική</option><option>Δοτική</option><option>Αιτιατική</option><option>Κλητική</option></select></div>
 </div>
 <div class="group-title">3. ΠΑΙΧΝΙΔΙ</div>
-<div class="fields"><div class="field"><label for="countSel">Πύλες / ερωτήσεις</label><select id="countSel"><option value="12">12</option><option value="16">16</option><option value="24">24</option><option value="32">32</option><option value="all" selected>ΟΛΟΙ οι τύποι — πλήρης διαδρομή</option></select></div><div class="field"><label for="controlModeSel">Τρόπος κίνησης</label><select id="controlModeSel"><option value="manual" selected>Χειροκίνητη κίνηση</option><option value="auto">Αυτόματη κίνηση</option></select></div><div class="field"><label for="difficultySel">Δυσκολία πίστας</label><select id="difficultySel"><option value="easy">Ήπια • λιγότερα εμπόδια</option><option value="normal" selected>Κανονική</option><option value="hard">Δύσκολη • περισσότερα εμπόδια</option></select></div></div>
-<p class="subtle">Στην αυτόματη λειτουργία ο ήρωας κινείται και περνά τα εμπόδια μόνος του, χωρίς απώλεια ζωών. Σταματά σε κάθε πύλη: εσύ απαντάς και πατάς «Συνέχεια». Οι γραμματικές ερωτήσεις είναι ίδιες και στις δύο λειτουργίες.</p><div id="filterStatus" class="filter-status" aria-live="polite"></div><div class="notice" id="campaignNotice">Οι ερωτήσεις ξεκινούν από <b>ευκολότερους τύπους</b> και γίνονται σταδιακά δυσκολότερες. Η σειρά <b>παραμένει τυχαία μέσα σε κάθε βαθμίδα</b> σε κάθε νέα παρτίδα. Στη λειτουργία <b>«ΟΛΟΙ οι τύποι»</b> εξετάζονται όλες οι επιλεγμένες εγγραφές, μία φορά η καθεμία, χωρίς παράλειψη. Οι πύλες οργανώνονται σε τμήματα των οκτώ. Ο τερματισμός επιτρέπεται μόνο όταν έχουν απαντηθεί όλες οι ερωτήσεις. <button class="btn" id="resumeSavedBtn" hidden>↪ Συνέχεια αποθηκευμένης διαδρομής</button></div>
+<div class="fields"><div class="field"><label for="countSel">Πύλες / ερωτήσεις</label><select id="countSel"><option value="12">12</option><option value="16" selected>16</option><option value="24">24</option><option value="32">32</option><option value="all">ΟΛΟΙ οι τύποι — πλήρης διαδρομή</option></select></div><div class="field"><label for="controlModeSel">Τρόπος κίνησης</label><select id="controlModeSel"><option value="manual" selected>Χειροκίνητη κίνηση</option><option value="auto">Αυτόματη κίνηση</option><option value="practice">Μόνο γραμματική — χωρίς πίστα</option></select></div><div class="field"><label for="difficultySel">Δυσκολία πίστας</label><select id="difficultySel"><option value="easy">Ήπια • λιγότερα εμπόδια</option><option value="normal" selected>Κανονική</option><option value="hard">Δύσκολη • περισσότερα εμπόδια</option></select></div></div>
+<p class="subtle">Στην αυτόματη λειτουργία ο ήρωας κινείται και περνά τα εμπόδια μόνος του, χωρίς απώλεια ζωών. Σταματά σε κάθε πύλη: εσύ απαντάς και πατάς «Συνέχεια». Στη λειτουργία «Μόνο γραμματική» οι ερωτήσεις εμφανίζονται διαδοχικά, χωρίς μετακίνηση ή εμπόδια. Η ίδια μορφολογική βάση χρησιμοποιείται και στις τρεις λειτουργίες.</p><div id="filterStatus" class="filter-status" aria-live="polite"></div><div class="notice" id="campaignNotice">Οι ερωτήσεις ξεκινούν από <b>ευκολότερους τύπους</b> και γίνονται σταδιακά δυσκολότερες. Η σειρά <b>παραμένει τυχαία μέσα σε κάθε βαθμίδα</b> σε κάθε νέα παρτίδα. Στη λειτουργία <b>«ΟΛΟΙ οι τύποι»</b> εξετάζονται όλες οι επιλεγμένες εγγραφές, μία φορά η καθεμία, χωρίς παράλειψη. Οι πύλες οργανώνονται σε τμήματα των οκτώ. Ο τερματισμός επιτρέπεται μόνο όταν έχουν απαντηθεί όλες οι ερωτήσεις. <button class="btn" id="resumeSavedBtn" hidden>↪ Συνέχεια αποθηκευμένης διαδρομής</button></div>
 <div class="actions"><button class="btn primary" id="startBtn">▶ Έναρξη παιχνιδιού</button><button class="btn ghost" id="exportBankBtn">⇩ Εξαγωγή πλήρους κλιτικού καταλόγου</button><button class="btn ghost" id="paradigmBtn">📚 Πίνακες κλίσης</button><button class="btn ghost" id="morphBtn">📖 Γραμματική κάλυψη και πηγές</button></div>
 <div id="coverage" hidden class="subtle" style="margin-top:14px"></div></div></div>
-<div class="overlay" id="questionLayer" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="qTitle"><span class="ribbon" id="qType">ΠΥΛΗ ΓΝΩΣΗΣ</span><h2 id="qTitle">Διάλεξε τον σωστό τύπο</h2><div class="qprompt" id="qPrompt"></div><div class="greek" id="qGreek"></div><div class="options" id="qOptions"></div><div class="feedback" id="qFeedback" aria-live="polite"></div><div class="actions"><button id="nextBtn" class="btn primary" hidden>Συνέχεια →</button><span id="qCountLabel" class="subtle"></span></div></div></div>
+<div class="overlay" id="questionLayer" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="qTitle"><span class="ribbon" id="qType">ΠΥΛΗ ΓΝΩΣΗΣ</span><h2 id="qTitle">Διάλεξε τον σωστό τύπο</h2><div class="qprompt" id="qPrompt"></div><div class="greek" id="qGreek"></div><div class="options" id="qOptions"></div><div class="feedback" id="qFeedback" aria-live="polite"></div><div class="actions"><button id="nextBtn" class="btn primary" hidden>Συνέχεια →</button><button id="questionMenuBtn" class="btn ghost">Ρυθμίσεις παιχνιδιού</button><span id="qCountLabel" class="subtle"></span></div></div></div>
 
 <div class="overlay" id="paradigmLayer" hidden style="z-index:35"><div class="dialog wide">
 <span class="ribbon">ΠΛΗΡΗΣ ΚΛΙΣΗ • ΕΝΙΚΟΣ ΚΑΙ ΠΛΗΘΥΝΤΙΚΟΣ</span>
@@ -90,7 +90,7 @@
 <div class="actions"><button class="btn" id="tablePrev">← Προηγούμενα</button><button class="btn" id="tableNext">Επόμενα →</button><button class="btn primary" id="tableClose">Κλείσιμο</button></div>
 </div></div>
 <div class="overlay" id="pauseLayer" hidden><div class="dialog"><h2>⏸ Παύση</h2><p>Η χρονομέτρηση και η πίστα έχουν σταματήσει. Σε κάθε νέα παρτίδα η σειρά ερωτήσεων και τα τοπία αλλάζουν.</p><div class="actions"><button class="btn primary" id="resumeBtn">Συνέχεια</button><button class="btn" id="newFromPause">Νέο παιχνίδι</button></div></div></div>
-<div class="overlay" id="endLayer" hidden><div class="dialog wide"><span class="ribbon" id="endRibbon">ΤΕΛΟΣ ΠΕΡΙΠΕΤΕΙΑΣ</span><h2 id="endTitle">Ολοκλήρωσες την πίστα!</h2><p class="banner" id="endMessage"></p><div class="results"><div class="resultnum"><b id="resControlMode">Χειροκίνητη</b><small>Τρόπος κίνησης</small></div><div class="resultnum"><b id="resCorrect">0/0</b><small>Σωστές απαντήσεις</small></div><div class="resultnum"><b id="resScore">0</b><small>Βαθμοί</small></div><div class="resultnum"><b id="resPercent">0%</b><small>Επιτυχία</small></div><div class="resultnum"><b id="resGates">0/0</b><small>Πύλες που ολοκληρώθηκαν</small></div><div class="resultnum"><b id="resLives">7/7</b><small>Ζωές που απέμειναν</small></div><div class="resultnum"><b id="resEnemyHits">0</b><small>Συγκρούσεις με εχθρούς</small></div><div class="resultnum"><b id="resFalls">0</b><small>Πτώσεις σε χάσματα</small></div><div class="resultnum"><b id="resPlay">00:00</b><small>Χρόνος πίστας</small></div><div class="resultnum"><b id="resQuiz">00:00</b><small>Χρόνος ερωτήσεων</small></div><div class="resultnum"><b id="resTotal">00:00</b><small>Συνολικός χρόνος</small></div></div><div class="actions"><button class="btn primary" id="againBtn">↻ Αρχή από την αρχή</button><button class="btn" id="endMenuBtn">Ρυθμίσεις παιχνιδιού</button><button class="btn" id="showAnswersBtn">Προβολή απαντήσεων</button><button class="btn ghost" id="csvBtn">Εξαγωγή αποτελεσμάτων CSV</button></div><section id="reviewSection" hidden><h3>Αναλυτική ανατροφοδότηση</h3><div style="overflow-x:auto"><table class="report"><thead><tr><th>#</th><th>Ερώτηση</th><th>Απάντηση παίκτη</th><th>Σωστή απάντηση</th><th>Αποτέλεσμα</th></tr></thead><tbody id="reportRows"></tbody></table></div></section></div></div>
+<div class="overlay" id="endLayer" hidden><div class="dialog wide"><span class="ribbon" id="endRibbon">ΤΕΛΟΣ ΠΕΡΙΠΕΤΕΙΑΣ</span><h2 id="endTitle">Ολοκλήρωσες την πίστα!</h2><p class="banner" id="endMessage"></p><div class="results"><div class="resultnum"><b id="resControlMode">Χειροκίνητη</b><small>Τρόπος κίνησης</small></div><div class="resultnum"><b id="resCorrect">0/0</b><small>Σωστές απαντήσεις</small></div><div class="resultnum"><b id="resScore">0</b><small>Βαθμοί</small></div><div class="resultnum"><b id="resPercent">0%</b><small>Επιτυχία</small></div><div class="resultnum"><b id="resGates">0/0</b><small>Πύλες που ολοκληρώθηκαν</small></div><div class="resultnum"><b id="resLives">7/7</b><small>Ζωές που απέμειναν</small></div><div class="resultnum"><b id="resEnemyHits">0</b><small>Συγκρούσεις με εχθρούς</small></div><div class="resultnum"><b id="resFalls">0</b><small>Πτώσεις σε χάσματα</small></div><div class="resultnum"><b id="resPlay">00:00</b><small>Χρόνος πίστας</small></div><div class="resultnum"><b id="resQuiz">00:00</b><small>Χρόνος ερωτήσεων</small></div><div class="resultnum"><b id="resTotal">00:00</b><small>Συνολικός χρόνος</small></div></div><div class="actions"><button class="btn primary" id="againBtn">↻ Αρχή από την αρχή</button><button class="btn" id="endMenuBtn">Ρυθμίσεις παιχνιδιού</button><button class="btn" id="retryMistakesBtn" hidden>Επανάληψη λαθών</button><button class="btn" id="showAnswersBtn">Προβολή απαντήσεων</button><button class="btn ghost" id="csvBtn">Εξαγωγή αποτελεσμάτων CSV</button></div><section id="reviewSection" hidden><h3>Αναλυτική ανατροφοδότηση</h3><div style="overflow-x:auto"><table class="report"><thead><tr><th>#</th><th>Ερώτηση</th><th>Απάντηση παίκτη</th><th>Σωστή απάντηση</th><th>Αποτέλεσμα</th></tr></thead><tbody id="reportRows"></tbody></table></div></section></div></div>
 <script>
 'use strict';
 // Τα προσωπικά παραδείγματα βασίζονται στη γραμματική Smyth §§ 383, 768.
@@ -483,15 +483,17 @@ function updateSelections(){
  $('startBtn').title=eligible.length?'':'Δεν υπάρχει διαθέσιμο υλικό για την επιλογή αυτή';
 }
 $('chapterSel').addEventListener('change',()=>applyPreset($('chapterSel').value));
+$('countSel').addEventListener('change',updateSelections);
 for(const id of [...selectFilters,'tierSel','questionModeSel'])$(id).addEventListener('change',()=>{
  $('chapterSel').value='custom';updateSelections();});
 $('chapterSel').value='custom';updateSelections();
 function setMode(m){state.mode=m;
+ const practice=state.cfg?.controlMode==='practice';
  const auto=state.cfg?.controlMode==='auto';
- if(m==='running')$('controlModeSel').value=auto?'auto':'manual';
- $('controlBadge').textContent=auto?'Αυτόματη κίνηση':'Χειροκίνητη κίνηση';
+ if(m==='running'||m==='question')$('controlModeSel').value=practice?'practice':auto?'auto':'manual';
+ $('controlBadge').textContent=practice?'Μόνο γραμματική':auto?'Αυτόματη κίνηση':'Χειροκίνητη κίνηση';
  $('manualTip').textContent=auto?'Αυτόματη διαδρομή • απαντήσεις: 1–4 ή κλικ • P: παύση':'Πλήκτρα: ← → ή A/D • άλμα: διάστημα / ↑ • απαντήσεις: 1–4 • P: παύση';
- for(const id of ['leftBtn','rightBtn','jumpBtn'])$(id).disabled=auto;
+ for(const id of ['leftBtn','rightBtn','jumpBtn'])$(id).disabled=auto||practice;
  $('startLayer').hidden=m!=='menu';$('questionLayer').hidden=m!=='question';$('pauseLayer').hidden=m!=='pause';$('endLayer').hidden=m!=='end';}
 function getSegment(startIndex){
  state.segmentStart=startIndex;
@@ -574,9 +576,16 @@ function loseLife(reason,x,cause){
 }
 function saveCampaign(){
  if(!state.cfg||state.cfg.count!==-1||state.mode==='end')return;
- try{localStorage.setItem(SAVE_KEY,JSON.stringify({version:3,cfg:state.cfg,ids:state.questions.map(q=>q.x._id),tasks:state.questions.map(q=>q.task),qid:state.qid,right:state.right,score:state.score,history:state.history,playMs:state.playMs,quizMs:state.quizMs,worldSeed:state.worldSeed,lives:state.lives,enemyHits:state.enemyHits,falls:state.falls}));}catch(e){console.warn('Η τοπική αποθήκευση δεν είναι διαθέσιμη.',e);}
+ try{localStorage.setItem(SAVE_KEY,JSON.stringify({version:3,cfg:state.cfg,ids:state.questions.map(q=>q.x._id),tasks:state.questions.map(q=>q.task),qid:Math.max(state.qid,state.history.length),right:state.right,score:state.score,history:state.history,playMs:state.playMs,quizMs:state.quizMs,worldSeed:state.worldSeed,lives:state.lives,enemyHits:state.enemyHits,falls:state.falls}));}catch(e){console.warn('Η τοπική αποθήκευση δεν είναι διαθέσιμη.',e);}
 }
-function persisted(){try{const a=JSON.parse(localStorage.getItem(SAVE_KEY));return a&&a.version===3&&Array.isArray(a.ids)&&a.qid<a.ids.length&&(a.lives===undefined||a.lives>0)?a:null;}catch(e){return null;}}
+function persisted(){try{
+ const a=JSON.parse(localStorage.getItem(SAVE_KEY));
+ if(!a||a.version!==3||!a.cfg||a.cfg.count!==-1||!Array.isArray(a.ids)||!a.ids.length||!Array.isArray(a.tasks)||a.tasks.length!==a.ids.length||!Array.isArray(a.history)||!Number.isInteger(a.qid)||a.qid<0||a.qid>a.ids.length||a.lives===0)return null;
+ // Επαναφορά παλαιότερης αποθήκευσης μεταξύ απάντησης και συνέχειας.
+ if(a.history.length===a.qid+1&&a.history.every((h,i)=>h.index===i+1))a.qid++;
+ if(a.qid>a.ids.length||a.history.length!==a.qid||!a.history.every((h,i)=>h.index===i+1))return null;
+ return a;
+ }catch(e){return null;}}
 function updateResume(){const a=persisted(),b=$('resumeSavedBtn');b.hidden=!a;if(a)b.textContent='↪ Συνέχεια: '+a.qid+'/'+a.ids.length+' ερωτήσεις';}
 function reset(){
  const cfg=getCfg();const questions=buildQuiz(cfg);ensureFreshOpening(questions);
@@ -588,19 +597,22 @@ function reset(){
  Object.assign(state,{cfg,questions,qid:0,current:null,answered:false,history:[],right:0,score:0,lives:MAX_LIVES,enemyHits:0,falls:0,playMs:0,quizMs:0,clock:0,invul:0,worldSeed:Math.floor(Math.random()*SCENES.length)});state.keys={};
  getSegment(0);updateHud();$('courseLabel').textContent=(cfg.count===-1?'ΠΛΗΡΗΣ: ':'ΑΣΚΗΣΗ: ')+questions.length+' τύποι • αύξουσα δυσκολία έως '+rarityLabel(cfg.tier);
  try{if(cfg.count===-1)localStorage.removeItem(SAVE_KEY);}catch(e){}
- setMode('running');saveCampaign();
+ if(cfg.controlMode==='practice')showQuestion();else setMode('running');saveCampaign();
 }
 function resumeCampaign(){const a=persisted();if(!a)return;const byId=new Map(rows.map(x=>[x._id,x]));let pool=[];
  for(const id of a.ids){const x=byId.get(id);if(!x){alert('Η αποθηκευμένη διαδρομή δεν είναι συμβατή με την τρέχουσα βάση.');return;}pool.push(x);}
  const qs=pool.map((x,i)=>quizFor(x,pool,{...a.cfg,taskMode:a.tasks[i]==='analyse'?'analyse':'form'}));
  if(qs.some(q=>!q)){alert('Αδύνατη η επαναφορά μιας ερώτησης.');return;}
- Object.assign(state,{cfg:{...a.cfg,controlMode:a.cfg.controlMode==='auto'?'auto':'manual'},questions:qs,qid:a.qid,current:null,answered:false,history:a.history,right:a.right,score:a.score,lives:Number.isInteger(a.lives)?Math.max(1,Math.min(MAX_LIVES,a.lives)):MAX_LIVES,enemyHits:Number.isInteger(a.enemyHits)?Math.max(0,a.enemyHits):0,falls:Number.isInteger(a.falls)?Math.max(0,a.falls):0,playMs:a.playMs,quizMs:a.quizMs,clock:0,invul:0,worldSeed:Number.isInteger(a.worldSeed)?a.worldSeed:0});state.keys={};getSegment(Math.floor(a.qid/SEGMENT_SIZE)*SEGMENT_SIZE);updateHud();setMode('running');}
+ Object.assign(state,{cfg:{...a.cfg,controlMode:['auto','practice'].includes(a.cfg.controlMode)?a.cfg.controlMode:'manual'},questions:qs,qid:a.qid,current:null,answered:false,history:a.history,right:a.right,score:a.score,lives:Number.isInteger(a.lives)?Math.max(1,Math.min(MAX_LIVES,a.lives)):MAX_LIVES,enemyHits:Number.isInteger(a.enemyHits)?Math.max(0,a.enemyHits):0,falls:Number.isInteger(a.falls)?Math.max(0,a.falls):0,playMs:a.playMs,quizMs:a.quizMs,clock:0,invul:0,worldSeed:Number.isInteger(a.worldSeed)?a.worldSeed:0});state.keys={};if(a.qid===qs.length){finish();return;}getSegment(Math.floor(a.qid/SEGMENT_SIZE)*SEGMENT_SIZE);
+ if(state.cfg.controlMode==='manual'&&a.qid>state.segmentStart&&state.gateX?.length){state.hero.x=state.gateX[a.qid-state.segmentStart-1]+88;state.camera=Math.max(0,state.hero.x-240);}
+ updateHud();if(state.cfg.controlMode==='practice')showQuestion();else setMode('running');}
 function updateHud(){ $('hProgress').textContent=state.qid+'/'+(state.questions.length||getPool(getCfg()).length);$('hRight').textContent=state.right;$('hScore').textContent=state.score;$('hLives').textContent='♥ '+state.lives+'/'+MAX_LIVES;$('hPlay').textContent=fmt(state.playMs);$('hQuiz').textContent=fmt(state.quizMs);$('levelProgress').style.width=(state.questions.length?Math.max(0,Math.min(100,(state.qid+Math.min(1,state.hero.x/Math.max(1,state.finishX)))/state.questions.length*100)):0)+'%';}
 function showQuestion(){state.current=state.questions[state.qid];if(!state.current){finish();return;}state.answered=false;const q=state.current;setMode('question');$('qGreek').classList.toggle('is-description',q.task==='form');$('qOptions').classList.toggle('analysis-options',q.task==='analyse');$('qType').textContent=`ΠΥΛΗ ${state.qid+1} ΑΠΟ ${state.questions.length} • ${q.x.verb} • ${({1:'ΒΑΣΙΚΟ',2:'ΜΕΣΑΙΟ',3:'ΠΡΟΧΩΡΗΜΕΝΟ'}[q.x.tier])}`;$('qTitle').textContent=q.task==='analyse'?'Αναγνώριση τύπου':'Σχηματισμός τύπου';$('qPrompt').textContent=q.prompt;$('qGreek').textContent=q.main;$('qFeedback').textContent='';$('nextBtn').hidden=true;$('qCountLabel').textContent='Επίλεξε μία από τις τέσσερις απαντήσεις ή πάτησε 1–4.';const target=$('qOptions');target.replaceChildren();q.choices.forEach((opt,i)=>{const b=document.createElement('button');b.className='choice';b.textContent=(i+1)+'. '+opt;b.dataset.index=i;b.addEventListener('click',()=>answer(i));target.appendChild(b);});setTimeout(()=>target.querySelector('button')?.focus(),0);}
-function answer(i){if(state.mode!=='question'||state.answered)return;const q=state.current,userAnswer=q.choices[i],right=userAnswer===q.answer;state.answered=true;state.history.push({index:state.qid+1,question:q.prompt+' '+q.main,response:userAnswer,correct:q.answer,ok:right});if(right){state.right++;state.score+=100;}else{state.score=Math.max(0,state.score-15);} [...$('qOptions').children].forEach((b,k)=>{b.disabled=true;if(q.choices[k]===q.answer)b.classList.add('correct');if(k===i&&!right)b.classList.add('wrong');});$('qFeedback').textContent=right?'Σωστά! Η πύλη άνοιξε.':'Λανθασμένη επιλογή. Σωστή απάντηση: '+q.answer;$('nextBtn').hidden=false;$('qCountLabel').textContent=label(q.x)+' · '+rarityLabel(q.x.tier)+(q.x.variant?' (εναλλακτική μορφή)':'')+' · '+q.x.source;$('nextBtn').focus();updateHud();saveCampaign();}
+function answer(i){if(state.mode!=='question'||state.answered||!Number.isInteger(i)||i<0||i>=state.current.choices.length)return;const q=state.current,userAnswer=q.choices[i],right=userAnswer===q.answer;state.answered=true;state.history.push({index:state.qid+1,question:q.prompt+' '+q.main,response:userAnswer,correct:q.answer,ok:right});if(right){state.right++;state.score+=100;}else{state.score=Math.max(0,state.score-15);} [...$('qOptions').children].forEach((b,k)=>{b.disabled=true;if(q.choices[k]===q.answer)b.classList.add('correct');if(k===i&&!right)b.classList.add('wrong');});$('qFeedback').textContent=right?'Σωστά! Η πύλη άνοιξε.':'Λανθασμένη επιλογή. Σωστή απάντηση: '+q.answer;$('nextBtn').hidden=false;$('qCountLabel').textContent=label(q.x)+' · '+rarityLabel(q.x.tier)+(q.x.variant?' (εναλλακτική μορφή)':'')+' · '+q.x.source;$('nextBtn').focus();updateHud();saveCampaign();}
 function next(){
- if(!state.answered)return;
+ if(state.mode!=='question'||!state.answered)return;
  state.qid++;
+ if(state.cfg.controlMode==='practice'){if(state.qid>=state.questions.length)finish();else{showQuestion();updateHud();saveCampaign();}return;}
  if(state.qid<state.questions.length&&state.qid>=state.stageEnd)getSegment(state.qid);
  else if(state.cfg.controlMode!=='auto') {
    const local=state.qid-1-state.segmentStart;
@@ -621,7 +633,8 @@ function endRun(isDefeat,reason=''){
  $('endMessage').textContent=isDefeat
   ?'Έχασες και τις '+MAX_LIVES+' ζωές σου. '+reason+'. Ολοκλήρωσες '+state.qid+' από '+state.questions.length+' πύλες. Επίλεξε «Αρχή από την αρχή» για νέα παρτίδα.'
   :'Ολοκλήρωσες '+state.qid+' από '+state.questions.length+' μορφολογικές εγγραφές. '+(state.cfg.count===-1?'Πλήρης κάλυψη της επιλεγμένης ύλης.':'Σύντομη εξάσκηση.');
- $('resControlMode').textContent=state.cfg.controlMode==='auto'?'Αυτόματη':'Χειροκίνητη';
+ $('resControlMode').textContent=state.cfg.controlMode==='practice'?'Μόνο γραμματική':state.cfg.controlMode==='auto'?'Αυτόματη':'Χειροκίνητη';
+ $('retryMistakesBtn').hidden=!state.history.some(h=>!h.ok);
  $('resCorrect').textContent=state.right+'/'+state.history.length;
  $('resScore').textContent=state.score;
  $('resPercent').textContent=(state.history.length?Math.round(state.right/state.history.length*100):0)+'%';
@@ -651,7 +664,16 @@ function finish(){endRun(false);}
 function showMenu(){saveCampaign();state.keys={};setMode('menu');updateResume();$('startTitle').textContent='Έτοιμος για νέα περιπέτεια;';}
 function togglePause(){if(state.mode==='running'){saveCampaign();setMode('pause');state.keys={};}else if(state.mode==='pause')setMode('running');}
 $('startBtn').onclick=reset;$('resumeSavedBtn').onclick=resumeCampaign;$('restartBtn').onclick=showMenu;$('pauseBtn').onclick=togglePause;$('resumeBtn').onclick=()=>setMode('running');$('newFromPause').onclick=showMenu;$('helpBtn').onclick=()=>{if(state.mode==='running')setMode('pause');else if(state.mode==='menu'){$('coverage').hidden=false;$('coverage').textContent='Κίνηση με ← / → (ή A/D), άλμα με διάστημα / ↑. Στην αυτόματη λειτουργία ο ήρωας κινείται μόνος του με προστασία από εμπόδια και περιμένει σε κάθε πύλη. Στις ερωτήσεις πάτησε 1–4. Η σειρά ανακατεύεται σε κάθε νέα παρτίδα. Στη διαδρομή υπάρχουν πραγματικά χάσματα στο έδαφος και εναλλακτικές υπερυψωμένες πλατφόρμες. Ορισμένες γαλάζιες πύλες βρίσκονται ψηλά και απαιτούν άλμα. Οι αντίπαλοι βρίσκονται αραιότερα, κινούνται πιο μακριά οριζόντια ή ανεβοκατεβαίνουν περισσότερο. Το τοπίο αλλάζει κάθε τέσσερις πύλες. Οι πρώτες πύλες έχουν απλούστερους τύπους και οι επόμενες συνθετότερους, με τυχαία σειρά μέσα σε κάθε βαθμίδα. Στην πύλη σταματά ο χρόνος της πίστας και μετρά ο χρόνος απάντησης.';}};
-$('againBtn').onclick=reset;$('endMenuBtn').onclick=showMenu;$('nextBtn').onclick=next;$('showAnswersBtn').onclick=()=>{let el=$('reviewSection');el.hidden=!el.hidden;$('showAnswersBtn').textContent=el.hidden?'Προβολή απαντήσεων':'Απόκρυψη απαντήσεων';};
+$('againBtn').onclick=reset;$('endMenuBtn').onclick=showMenu;
+$('questionMenuBtn').onclick=()=>{if(state.cfg.count===-1||confirm('Η σύντομη εξάσκηση θα διακοπεί. Επιστροφή στις ρυθμίσεις;'))showMenu();};
+$('retryMistakesBtn').onclick=()=>{
+ if(state.mode!=='end')return;
+ const questions=state.history.filter(h=>!h.ok).map(h=>state.questions[h.index-1]).filter(Boolean).map(q=>({...q,choices:shuffle([...q.choices])}));
+ if(!questions.length)return;
+ const cfg={...state.cfg,count:questions.length,controlMode:'practice'};
+ Object.assign(state,{cfg,questions,qid:0,current:null,answered:false,history:[],right:0,score:0,lives:MAX_LIVES,enemyHits:0,falls:0,playMs:0,quizMs:0,clock:0,invul:0,keys:{}});
+ getSegment(0);$('courseLabel').textContent='ΕΠΑΝΑΛΗΨΗ: '+questions.length+' λανθασμένοι τύποι';updateHud();showQuestion();
+};$('nextBtn').onclick=next;$('showAnswersBtn').onclick=()=>{let el=$('reviewSection');el.hidden=!el.hidden;$('showAnswersBtn').textContent=el.hidden?'Προβολή απαντήσεων':'Απόκρυψη απαντήσεων';};
 $('morphBtn').onclick=()=>{const e=$('coverage');e.hidden=!e.hidden;e.innerHTML=`<p><b>εἰμί:</b> ενεστώτας (οριστική, υποτακτική, ευκτική, προστακτική), παρατατικός (μόνο οριστική), μέλλοντας με τύπους μέσης φωνής (οριστική, ευκτική), απαρέμφατα, μετοχές. <b>λύω:</b> παραγωγικοί χρόνοι, εγκλίσεις και φωνές όπου σχηματίζονται, απαρέμφατα, μετοχές με τρία γένη και πέντε πτώσεις στον ενικό και πληθυντικό.</p><p>Η κλητική αρσενικού ενικού των μετοχών σε -μενος λήγει σε -μενε (π.χ. λυόμενε), ενώ άλλες μετοχές συχνά έχουν την ίδια μορφή με την ονομαστική. Οι περιφραστικές μορφές του παρακειμένου και οι σπάνιες μορφές του συντελεσμένου μέλλοντα είναι μόνο για το προχωρημένο επίπεδο. Οι τύποι ἐγενόμην, γέγονα ανήκουν στο γίγνομαι, όχι μορφολογικά στο εἰμί. Ορισμένες προχωρημένες μορφές αποτελούν υποδειγματικούς γραμματικούς σχηματισμούς, όχι τεκμήριο συχνής χρήσης στην κλασική γραμματεία.</p><p>Πηγές: <a href="https://grammars.alpheios.net/smyth/xhtml/body.1_div1.2_div2.9.html" target="_blank" rel="noopener">Smyth §383</a>, <a href="https://grammars.alpheios.net/smyth/xhtml/body.1_div1.2_div2.10.html" target="_blank" rel="noopener">Smyth §768</a>, <a href="https://services.perseids.org/sg/body.1_div1.2_div2.4.html" target="_blank" rel="noopener">Smyth §305 (μετοχές)</a>. Ενσωματωμένες μορφές: ${rows.length}, χωρίς δυϊκό.</p>`;};
 
 let tablePage=0;
@@ -680,7 +702,7 @@ function downloadCsv(a,name){const enc=s=>'"'+String(s).replaceAll('"','""')+'"'
 $('csvBtn').onclick=()=>{
  const summary=[
   ['Στατιστικά παρτίδας',''],
-  ['Τρόπος κίνησης',state.cfg.controlMode==='auto'?'Αυτόματη':'Χειροκίνητη'],
+  ['Τρόπος κίνησης',state.cfg.controlMode==='practice'?'Μόνο γραμματική':state.cfg.controlMode==='auto'?'Αυτόματη':'Χειροκίνητη'],
   ['Κατάσταση',state.lives===0?'Τέλος παιχνιδιού':'Ολοκλήρωση'],
   ['Πύλες',state.qid+'/'+state.questions.length],
   ['Σωστές απαντήσεις',state.right],
@@ -700,7 +722,21 @@ $('csvBtn').onclick=()=>{
 };
 function setKey(id,key){const b=$(id);function down(e){e.preventDefault();state.keys[key]=true;b.classList.add('pressed');try{b.setPointerCapture(e.pointerId);}catch(_){}}function up(e){e.preventDefault();state.keys[key]=false;b.classList.remove('pressed');}b.addEventListener('pointerdown',down);for(const t of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(t,up);}
 setKey('leftBtn','left');setKey('rightBtn','right');setKey('jumpBtn','jump');
-window.addEventListener('keydown',e=>{if(e.target?.closest?.('.app-citation'))return;if(['ArrowLeft','ArrowRight','ArrowUp','Space','KeyA','KeyD','KeyW','KeyP','Digit1','Digit2','Digit3','Digit4'].includes(e.code)&&!['SELECT','INPUT'].includes(document.activeElement.tagName))e.preventDefault();if(['ArrowLeft','KeyA'].includes(e.code))state.keys.left=true;if(['ArrowRight','KeyD'].includes(e.code))state.keys.right=true;if(['Space','ArrowUp','KeyW'].includes(e.code))state.keys.jump=true;if(e.code==='KeyP'&& !e.repeat)togglePause();if(state.mode==='question'){let m=/^Digit([1-4])$/.exec(e.code);if(m)answer(Number(m[1])-1);if(e.code==='Enter'&&state.answered)next();}});
+window.addEventListener('keydown',e=>{
+ if(e.target?.closest?.('.app-citation')||e.target?.closest?.('select,input,textarea,[contenteditable="true"]'))return;
+ const nativeButton=e.target?.closest?.('button,a,summary');
+ if(state.mode==='question'){
+  const m=/^(?:Digit|Numpad)([1-4])$/.exec(e.code);
+  if(m){e.preventDefault();if(!e.repeat)answer(Number(m[1])-1);return;}
+  if(e.code==='Enter'&&state.answered&&!nativeButton){e.preventDefault();if(!e.repeat)next();}
+  return;
+ }
+ if((state.mode==='running'||state.mode==='pause')&&e.code==='KeyP'){e.preventDefault();if(!e.repeat)togglePause();return;}
+ if(state.mode!=='running'||state.cfg?.controlMode!=='manual')return;
+ if(['ArrowLeft','KeyA'].includes(e.code)){e.preventDefault();state.keys.left=true;}
+ if(['ArrowRight','KeyD'].includes(e.code)){e.preventDefault();state.keys.right=true;}
+ if(['ArrowUp','KeyW'].includes(e.code)||(e.code==='Space'&&!nativeButton)){e.preventDefault();state.keys.jump=true;}
+});
 window.addEventListener('keyup',e=>{if(['ArrowLeft','KeyA'].includes(e.code))state.keys.left=false;if(['ArrowRight','KeyD'].includes(e.code))state.keys.right=false;if(['Space','ArrowUp','KeyW'].includes(e.code))state.keys.jump=false;});window.addEventListener('blur',()=>{saveCampaign();state.keys={};if(state.mode==='running')setMode('pause');});
 // Canvas: οριζόντια πίστα με κύλιση, άλματα, εχθρούς, συλλεκτικά νομίσματα και χειρόγραφα-πύλες.
 function drawLandscape(t,scene,cam){

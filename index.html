@@ -82,6 +82,26 @@
 .learning-note{color:var(--muted);font-size:13px;line-height:1.55}
 .learning-bar{height:6px;border-radius:4px;background:#395267;margin-top:5px;overflow:hidden}
 .learning-bar span{display:block;height:100%;background:var(--mint)}
+
+.teacher-panel{border:1px solid var(--line);border-radius:12px;padding:12px;background:#10293e;margin:12px 0}
+.teacher-panel h3{margin-top:0}
+.teacher-objective{line-height:1.55;color:var(--ink)}
+.teacher-score{font-size:clamp(22px,4vw,32px);font-weight:750;color:var(--mint)}
+.choice.selected{border:3px solid var(--gold);background:#34516b}
+@media print{
+ body.teacher-print{background:white!important;color:black!important}
+ body.teacher-print .shell,body.teacher-print .app-citation,body.teacher-print .overlay:not(#endLayer){display:none!important}
+ body.teacher-print #endLayer{position:static;background:white!important;display:block;padding:0;overflow:visible}
+ body.teacher-print #endLayer .dialog{width:100%;max-height:none;overflow:visible;background:white!important;color:black!important;border:0;box-shadow:none;padding:0}
+ body.teacher-print #endLayer .actions,body.teacher-print #endLayer .results,body.teacher-print #endLayer #endRibbon,body.teacher-print #endLayer #sessionAnalysisTitle,body.teacher-print #endLayer #sessionGroup,body.teacher-print #endLayer label[for="sessionGroup"],body.teacher-print #endLayer #adaptiveEndBtn{display:none!important}
+ body.teacher-print #endLayer .teacher-panel,body.teacher-print #endLayer .learning-panel{background:white!important;color:black!important;border:1px solid #bbb;break-inside:avoid}
+ body.teacher-print #endLayer .teacher-score,body.teacher-print #endLayer .banner,body.teacher-print #endLayer .learning-note{color:black!important}
+ body.teacher-print #endLayer .table-scroll{overflow:visible;max-height:none!important}
+ body.teacher-print #endLayer table{min-width:0;width:100%;font-size:10pt}
+ body.teacher-print #endLayer th{position:static;background:#eee!important;color:black!important}
+ body.teacher-print #endLayer td{color:black!important;overflow-wrap:anywhere}
+ body.teacher-print #endLayer tr{break-inside:avoid}
+}
 </style>
 </head>
 <body>
@@ -129,7 +149,7 @@
 <div class="group-title">3. ΠΑΙΧΝΙΔΙ</div>
 <div class="fields"><div class="field"><label for="countSel">Πύλες / ερωτήσεις</label><select id="countSel"><option value="12">12</option><option value="16" selected>16</option><option value="24">24</option><option value="32">32</option><option value="all">ΟΛΟΙ οι τύποι — πλήρης διαδρομή</option></select></div><div class="field"><label for="controlModeSel">Τρόπος κίνησης</label><select id="controlModeSel"><option value="manual" selected>Χειροκίνητη κίνηση</option><option value="auto">Αυτόματη κίνηση</option><option value="practice">Μόνο γραμματική — χωρίς πίστα</option></select></div><div class="field"><label for="difficultySel">Δυσκολία πίστας</label><select id="difficultySel"><option value="easy">Ήπια • λιγότερα εμπόδια</option><option value="normal" selected>Κανονική</option><option value="hard">Δύσκολη • περισσότερα εμπόδια</option></select></div></div>
 <p class="subtle">Στην αυτόματη λειτουργία ο ήρωας κινείται και περνά τα εμπόδια μόνος του, χωρίς απώλεια ζωών. Σταματά σε κάθε πύλη: εσύ απαντάς και πατάς «Συνέχεια». Στη λειτουργία «Μόνο γραμματική» οι ερωτήσεις εμφανίζονται διαδοχικά, χωρίς μετακίνηση ή εμπόδια. Η ίδια μορφολογική βάση χρησιμοποιείται και στις τρεις λειτουργίες.</p><div id="filterStatus" class="filter-status" aria-live="polite"></div><div class="notice" id="campaignNotice">Οι ερωτήσεις ξεκινούν από <b>ευκολότερους τύπους</b> και γίνονται σταδιακά δυσκολότερες. Η σειρά <b>παραμένει τυχαία μέσα σε κάθε βαθμίδα</b> σε κάθε νέα παρτίδα. Στη λειτουργία <b>«ΟΛΟΙ οι τύποι»</b> εξετάζονται όλες οι επιλεγμένες εγγραφές, μία φορά η καθεμία, χωρίς παράλειψη. Οι πύλες οργανώνονται σε τμήματα των οκτώ. Ο τερματισμός επιτρέπεται μόνο όταν έχουν απαντηθεί όλες οι ερωτήσεις. <button class="btn" id="resumeSavedBtn" hidden>↪ Συνέχεια αποθηκευμένης διαδρομής</button></div>
-<div class="actions"><button class="btn primary" id="startBtn">▶ Έναρξη παιχνιδιού</button><button class="btn" id="learningBtn">Η πρόοδός μου</button><button class="btn ghost" id="exportBankBtn">⇩ Εξαγωγή πλήρους κλιτικού καταλόγου</button><button class="btn ghost" id="paradigmBtn">📚 Πίνακες κλίσης</button><button class="btn ghost" id="morphBtn">📖 Γραμματική κάλυψη και πηγές</button></div>
+<div class="actions"><button class="btn primary" id="startBtn">▶ Έναρξη παιχνιδιού</button><button class="btn" id="teacherBtn">Εργαλεία εκπαιδευτικού</button><button class="btn" id="learningBtn">Η πρόοδός μου</button><button class="btn ghost" id="exportBankBtn">⇩ Εξαγωγή πλήρους κλιτικού καταλόγου</button><button class="btn ghost" id="paradigmBtn">📚 Πίνακες κλίσης</button><button class="btn ghost" id="morphBtn">📖 Γραμματική κάλυψη και πηγές</button></div>
 <section class="learning-panel" aria-labelledby="adaptiveMenuTitle"><h3 id="adaptiveMenuTitle">Στοχευμένη γραμματική εξάσκηση</h3><p id="adaptiveMenuStatus" class="learning-note" aria-live="polite"></p><button class="btn primary" id="adaptiveMenuBtn" disabled>Εξάσκηση 12 ερωτήσεων στις αδυναμίες μου</button><p class="learning-note">Χρησιμοποιεί τα πρόσφατα λάθη μέσα στα επιλεγμένα φίλτρα ύλης. Η πρόοδος αφορά αυτόν τον φυλλομετρητή, όχι ατομικό λογαριασμό μαθητή.</p></section><div id="coverage" hidden class="subtle" style="margin-top:14px"></div></div></div>
 <div class="overlay" id="questionLayer" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="qTitle" aria-describedby="qType qPrompt qGreek"><span class="ribbon" id="qType">ΠΥΛΗ ΓΝΩΣΗΣ</span><h2 id="qTitle" tabindex="-1">Διάλεξε τον σωστό τύπο</h2><div class="q-session" id="qSessionStats"></div><div class="qprompt" id="qPrompt"></div><div class="greek" id="qGreek"></div><div class="options" id="qOptions" role="group" aria-label="Επιλογές απάντησης"></div><div class="feedback" id="qFeedback" aria-live="polite"></div><div class="actions"><button id="nextBtn" class="btn primary" hidden>Συνέχεια →</button><button id="questionMenuBtn" class="btn ghost">Ρυθμίσεις παιχνιδιού</button><span id="qCountLabel" class="subtle"></span></div></div></div>
 
@@ -141,8 +161,8 @@
 <p id="tableStatus" class="filter-status" aria-live="polite"></p><div class="table-scroll" style="max-height:410px" tabindex="0" role="region" aria-label="Πίνακας ρηματικών τύπων"><table class="report"><thead><tr><th>Ρήμα</th><th>Χρόνος</th><th>Φωνή</th><th>Έγκλιση</th><th>Πρόσωπο · αριθμός / γένος · πτώση</th><th>Τύπος</th></tr></thead><tbody id="tableBody"></tbody></table></div>
 <div class="actions"><button class="btn" id="tablePrev">← Προηγούμενα</button><button class="btn" id="tableNext">Επόμενα →</button><button class="btn primary" id="tableClose">Κλείσιμο</button></div>
 </div></div>
-<div class="overlay" id="learningLayer" hidden style="z-index:36"><div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="learningTitle"><h2 id="learningTitle" tabindex="-1">Η μαθησιακή μου πρόοδος</h2><p id="learningStorageStatus" class="learning-note"></p><div id="learningTotals" class="learning-summary"></div><div class="field"><label for="learningGroup">Ανάλυση ανά</label><select id="learningGroup"><option value="verb">Ρήμα</option><option value="tense">Χρόνο</option><option value="mood">Έγκλιση / ρηματικό τύπο</option><option value="voice">Φωνή</option><option value="kind">Κατηγορία τύπου</option></select></div><div id="learningRows"></div><p class="learning-note">Οι αναλογίες αφορούν απαντήσεις, όχι διαγνωσμένη επάρκεια. Με λιγότερες από πέντε απαντήσεις ανά κατηγορία η ένδειξη είναι «Λίγα δεδομένα».</p><div class="actions"><button id="learningClose" class="btn primary">Επιστροφή</button><button id="learningExport" class="btn">Εξαγωγή προόδου CSV</button><button id="learningClear" class="btn ghost">Διαγραφή τοπικού ιστορικού</button></div></div></div><div class="overlay" id="pauseLayer" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="pauseTitle"><h2 id="pauseTitle" tabindex="-1">⏸ Παύση</h2><p>Η χρονομέτρηση και η πίστα έχουν σταματήσει. Σε κάθε νέα παρτίδα η σειρά ερωτήσεων και τα τοπία αλλάζουν.</p><div class="actions"><button class="btn primary" id="resumeBtn">Συνέχεια</button><button class="btn" id="newFromPause">Νέο παιχνίδι</button></div></div></div>
-<div class="overlay" id="endLayer" hidden><div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="endTitle"><span class="ribbon" id="endRibbon">ΤΕΛΟΣ ΠΕΡΙΠΕΤΕΙΑΣ</span><h2 id="endTitle" tabindex="-1">Ολοκλήρωσες την πίστα!</h2><p class="banner" id="endMessage"></p><div class="results"><div class="resultnum"><b id="resControlMode">Χειροκίνητη</b><small>Τρόπος εξάσκησης</small></div><div class="resultnum"><b id="resCorrect">0/0</b><small>Σωστές απαντήσεις</small></div><div class="resultnum"><b id="resScore">0</b><small>Βαθμοί</small></div><div class="resultnum"><b id="resPercent">0%</b><small>Επιτυχία</small></div><div class="resultnum"><b id="resGates">0/0</b><small>Πύλες που ολοκληρώθηκαν</small></div><div class="resultnum"><b id="resLives">7/7</b><small>Ζωές που απέμειναν</small></div><div class="resultnum"><b id="resEnemyHits">0</b><small>Συγκρούσεις με εχθρούς</small></div><div class="resultnum"><b id="resFalls">0</b><small>Πτώσεις σε χάσματα</small></div><div class="resultnum"><b id="resPlay">00:00</b><small>Χρόνος πίστας</small></div><div class="resultnum"><b id="resQuiz">00:00</b><small>Χρόνος ερωτήσεων</small></div><div class="resultnum"><b id="resTotal">00:00</b><small>Συνολικός χρόνος</small></div></div><div class="actions"><button class="btn primary" id="againBtn">↻ Αρχή από την αρχή</button><button class="btn" id="endMenuBtn">Ρυθμίσεις παιχνιδιού</button><button class="btn" id="retryMistakesBtn" hidden>Επανάληψη λαθών</button><button class="btn" id="showAnswersBtn">Προβολή απαντήσεων</button><button class="btn ghost" id="csvBtn">Εξαγωγή αποτελεσμάτων CSV</button></div><section class="learning-panel" aria-labelledby="sessionAnalysisTitle"><h3 id="sessionAnalysisTitle">Ανάλυση της συνεδρίας</h3><div class="field"><label for="sessionGroup">Ανάλυση ανά</label><select id="sessionGroup"><option value="verb">Ρήμα</option><option value="tense" selected>Χρόνο</option><option value="mood">Έγκλιση / ρηματικό τύπο</option><option value="voice">Φωνή</option><option value="kind">Κατηγορία τύπου</option></select></div><div id="sessionAnalysis"></div><button class="btn" id="adaptiveEndBtn" hidden>Στοχευμένη εξάσκηση (12 ερωτήσεις)</button></section><section id="reviewSection" hidden><h3>Αναλυτική ανατροφοδότηση</h3><div class="table-scroll" tabindex="0" role="region" aria-label="Πίνακας απαντήσεων"><table class="report"><thead><tr><th>#</th><th>Ερώτηση</th><th>Απάντηση παίκτη</th><th>Σωστή απάντηση</th><th>Αποτέλεσμα</th></tr></thead><tbody id="reportRows"></tbody></table></div></section></div></div>
+<div class="overlay" id="learningLayer" hidden style="z-index:36"><div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="learningTitle"><h2 id="learningTitle" tabindex="-1">Η μαθησιακή μου πρόοδος</h2><p id="learningStorageStatus" class="learning-note"></p><div id="learningTotals" class="learning-summary"></div><div class="field"><label for="learningGroup">Ανάλυση ανά</label><select id="learningGroup"><option value="verb">Ρήμα</option><option value="tense">Χρόνο</option><option value="mood">Έγκλιση / ρηματικό τύπο</option><option value="voice">Φωνή</option><option value="kind">Κατηγορία τύπου</option></select></div><div id="learningRows"></div><p class="learning-note">Οι αναλογίες αφορούν απαντήσεις, όχι διαγνωσμένη επάρκεια. Με λιγότερες από πέντε απαντήσεις ανά κατηγορία η ένδειξη είναι «Λίγα δεδομένα».</p><div class="actions"><button id="learningClose" class="btn primary">Επιστροφή</button><button id="learningExport" class="btn">Εξαγωγή προόδου CSV</button><button id="learningClear" class="btn ghost">Διαγραφή τοπικού ιστορικού</button></div></div></div><div class="overlay" id="teacherLayer" hidden style="z-index:37"><div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="teacherTitle"><h2 id="teacherTitle" tabindex="-1">Εργαλεία εκπαιδευτικού</h2><p>Επίλεξε έτοιμο διδακτικό σενάριο ή χρησιμοποίησε τα φίλτρα του αρχικού μενού. Οι συνεδρίες γίνονται χωρίς πίστα και δεν προστίθενται στο προσωπικό μαθησιακό ιστορικό του φυλλομετρητή.</p><div class="fields"><div class="field widefield"><label for="teacherScenario">Διδακτικό σενάριο</label><select id="teacherScenario"></select></div><div class="field"><label for="teacherMode">Τρόπος διεξαγωγής</label><select id="teacherMode"><option value="guided">Καθοδηγούμενη εξάσκηση</option><option value="assessment">Σύντομη αξιολόγηση</option></select></div><div class="field"><label for="teacherCount">Αριθμός ερωτήσεων</label><select id="teacherCount"><option value="8">8</option><option value="12" selected>12</option><option value="16">16</option><option value="24">24</option></select></div><div class="field"><label for="teacherTask">Είδος άσκησης</label><select id="teacherTask"><option value="both">Σχηματισμός και αναγνώριση</option><option value="form">Σχηματισμός</option><option value="analyse">Αναγνώριση</option></select></div></div><section class="teacher-panel"><h3>Στόχος και διδακτική εφαρμογή</h3><div id="teacherObjective" class="teacher-objective"></div><p id="teacherAvailability" class="learning-note" aria-live="polite"></p></section><p id="teacherModeNote" class="learning-note"></p><p class="learning-note">Οι ερωτήσεις επιλέγονται τυχαία από την υπάρχουσα βάση. Διαφορετικές συνεδρίες δεν αποτελούν ισοδύναμα σταθμισμένα διαγωνίσματα. Δεν ζητούνται ονόματα ή άλλα προσωπικά στοιχεία.</p><div class="actions"><button id="teacherStart" class="btn primary">Έναρξη συνεδρίας</button><button id="teacherClose" class="btn">Επιστροφή στο μενού</button></div></div></div><div class="overlay" id="pauseLayer" hidden><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="pauseTitle"><h2 id="pauseTitle" tabindex="-1">⏸ Παύση</h2><p>Η χρονομέτρηση και η πίστα έχουν σταματήσει. Σε κάθε νέα παρτίδα η σειρά ερωτήσεων και τα τοπία αλλάζουν.</p><div class="actions"><button class="btn primary" id="resumeBtn">Συνέχεια</button><button class="btn" id="newFromPause">Νέο παιχνίδι</button></div></div></div>
+<div class="overlay" id="endLayer" hidden><div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="endTitle"><span class="ribbon" id="endRibbon">ΤΕΛΟΣ ΠΕΡΙΠΕΤΕΙΑΣ</span><h2 id="endTitle" tabindex="-1">Ολοκλήρωσες την πίστα!</h2><p class="banner" id="endMessage"></p><div class="results"><div class="resultnum"><b id="resControlMode">Χειροκίνητη</b><small>Τρόπος εξάσκησης</small></div><div class="resultnum"><b id="resCorrect">0/0</b><small>Σωστές απαντήσεις</small></div><div class="resultnum"><b id="resScore">0</b><small>Βαθμοί</small></div><div class="resultnum"><b id="resPercent">0%</b><small>Επιτυχία</small></div><div class="resultnum"><b id="resGates">0/0</b><small>Πύλες που ολοκληρώθηκαν</small></div><div class="resultnum"><b id="resLives">7/7</b><small>Ζωές που απέμειναν</small></div><div class="resultnum"><b id="resEnemyHits">0</b><small>Συγκρούσεις με εχθρούς</small></div><div class="resultnum"><b id="resFalls">0</b><small>Πτώσεις σε χάσματα</small></div><div class="resultnum"><b id="resPlay">00:00</b><small>Χρόνος πίστας</small></div><div class="resultnum"><b id="resQuiz">00:00</b><small>Χρόνος ερωτήσεων</small></div><div class="resultnum"><b id="resTotal">00:00</b><small>Συνολικός χρόνος</small></div></div><section id="teacherReport" class="teacher-panel" hidden aria-labelledby="teacherReportTitle"><h3 id="teacherReportTitle">Αποτελέσματα διδακτικής συνεδρίας</h3><p id="teacherReportMeta"></p><p id="teacherReportScore" class="teacher-score"></p><p id="teacherReportNote" class="learning-note"></p><button id="teacherPrint" class="btn">Εκτύπωση αναφοράς / PDF</button></section><div class="actions"><button class="btn primary" id="againBtn">↻ Αρχή από την αρχή</button><button class="btn" id="endMenuBtn">Ρυθμίσεις παιχνιδιού</button><button class="btn" id="retryMistakesBtn" hidden>Επανάληψη λαθών</button><button class="btn" id="showAnswersBtn">Προβολή απαντήσεων</button><button class="btn ghost" id="csvBtn">Εξαγωγή αποτελεσμάτων CSV</button></div><section class="learning-panel" aria-labelledby="sessionAnalysisTitle"><h3 id="sessionAnalysisTitle">Ανάλυση της συνεδρίας</h3><div class="field"><label for="sessionGroup">Ανάλυση ανά</label><select id="sessionGroup"><option value="verb">Ρήμα</option><option value="tense" selected>Χρόνο</option><option value="mood">Έγκλιση / ρηματικό τύπο</option><option value="voice">Φωνή</option><option value="kind">Κατηγορία τύπου</option></select></div><div id="sessionAnalysis"></div><button class="btn" id="adaptiveEndBtn" hidden>Στοχευμένη εξάσκηση (12 ερωτήσεις)</button></section><section id="reviewSection" hidden><h3>Αναλυτική ανατροφοδότηση</h3><div class="table-scroll" tabindex="0" role="region" aria-label="Πίνακας απαντήσεων"><table class="report"><thead><tr><th>#</th><th>Ερώτηση</th><th>Απάντηση παίκτη</th><th>Σωστή απάντηση</th><th>Αποτέλεσμα</th></tr></thead><tbody id="reportRows"></tbody></table></div></section></div></div>
 <script>
 'use strict';
 // Τα προσωπικά παραδείγματα βασίζονται στη γραμματική Smyth §§ 383, 768.
@@ -540,7 +560,7 @@ for(const id of [...selectFilters,'tierSel','questionModeSel'])$(id).addEventLis
  $('chapterSel').value='custom';updateSelections();});
 $('chapterSel').value='custom';updateSelections();
 // Keep keyboard focus inside the visible dialog and exclude covered controls.
-const overlayIds=['startLayer','questionLayer','pauseLayer','endLayer','paradigmLayer','learningLayer'];
+const overlayIds=['startLayer','questionLayer','pauseLayer','endLayer','paradigmLayer','learningLayer','teacherLayer'];
 function activeOverlay(){
  return [...overlayIds].reverse().map($).find(el=>!el.hidden)||null;
 }
@@ -564,7 +584,8 @@ function closeParadigm(){$('paradigmLayer').hidden=true;syncModalFocus($('paradi
 window.addEventListener('keydown',e=>{
  const top=activeOverlay();
  if(e.key==='Escape'){
-  if(top===$('learningLayer')){e.preventDefault();closeLearning();}
+  if(top===$('teacherLayer')){e.preventDefault();closeTeacher();}
+  else if(top===$('learningLayer')){e.preventDefault();closeLearning();}
   else if(top===$('paradigmLayer')){e.preventDefault();closeParadigm();}
   else if(state.mode==='running'||state.mode==='pause'){e.preventDefault();if(!e.repeat)togglePause();}
   return;
@@ -776,7 +797,7 @@ function renderLearning(){
 function closeLearning(){$('learningLayer').hidden=true;syncModalFocus($('learningBtn'));}
 function renderSessionAnalysis(){
  renderLearningTable('sessionAnalysis',sessionEntries(),$('sessionGroup').value);
- $('adaptiveEndBtn').hidden=!adaptiveCandidates(state.cfg).length;
+ $('adaptiveEndBtn').hidden=!!state.cfg.teacher||!adaptiveCandidates(state.cfg).length;
 }
 loadLearning();
 $('learningBtn').onclick=()=>{$('learningLayer').hidden=false;renderLearning();syncModalFocus();};
@@ -790,9 +811,69 @@ $('learningExport').onclick=()=>{
  downloadCsv(data,'super-filologos-mathisiaki-proodos.csv');
 };
 $('adaptiveMenuBtn').onclick=()=>startAdaptive(getCfg());
-$('adaptiveEndBtn').onclick=()=>startAdaptive(state.cfg);
+$('adaptiveEndBtn').onclick=()=>{if(!state.cfg.teacher)startAdaptive(state.cfg);};
 $('sessionGroup').onchange=renderSessionAnalysis;
 for(const id of [...selectFilters,'chapterSel','tierSel','questionModeSel','countSel'])$(id).addEventListener('change',updateAdaptiveMenu);
+// Teacher sessions are deliberately separate from personal learning history.
+const TEACHER_SCENARIOS={
+ first:{title:'Ενεστώτας — βασική οριστική',preset:'first',goal:'Αναγνώριση και επιλογή βασικών προσωπικών τύπων του εἰμί και του λύω.',use:'Σύντομη ενεργοποίηση πρότερων γνώσεων στην αρχή του μαθήματος.'},
+ eimi:{title:'Το ρήμα εἰμί',preset:'eimi',goal:'Διάκριση διαθέσιμων χρόνων, εγκλίσεων και ονοματικών τύπων του εἰμί.',use:'Εμπέδωση μετά την παρουσίαση του κλιτικού παραδείγματος.'},
+ past:{title:'Παρατατικός — οριστική',preset:'past',goal:'Διάκριση προσώπου, αριθμού και φωνής στους διαθέσιμους τύπους παρατατικού.',use:'Σύνδεση της γραμματικής με ρηματικούς τύπους του διδαγμένου κειμένου.'},
+ aorist:{title:'Αόριστος του λύω',preset:'aorist',goal:'Αναγνώριση και επιλογή τύπων αορίστου στις διαθέσιμες φωνές και εγκλίσεις.',use:'Συγκριτική εξέταση ενεργητικής, μέσης και παθητικής φωνής.'},
+ perfect:{title:'Παρακείμενος του λύω',preset:'perfect',goal:'Διάκριση προσωπικών και ονοματικών τύπων του παρακειμένου.',use:'Εμπέδωση μετά την παρουσίαση αναδιπλασιασμού και καταλήξεων.'},
+ optative:{title:'Ευκτική',preset:'optative',goal:'Αναγνώριση προσώπου, αριθμού, χρόνου και φωνής στην ευκτική.',use:'Στοχευμένη επανάληψη των καταλήξεων και αντιπαραβολή με άλλες εγκλίσεις.'},
+ participles:{title:'Μετοχές',preset:'participles',goal:'Αναγνώριση και επιλογή τύπων μετοχών με βάση πτώση, γένος, αριθμό, χρόνο και φωνή.',use:'Σύνδεση μορφολογικής αναγνώρισης με τη συντακτική λειτουργία στο κείμενο.'},
+ revision:{title:'Γενική επανάληψη εἰμί και λύω',preset:null,goal:'Συνδυαστική επανάληψη των βασικών και μεσαίων μορφολογικών τύπων των δύο ρημάτων.',use:'Διαμορφωτική αξιολόγηση στο τέλος μιας διδακτικής ενότητας.'},
+ custom:{title:'Προσαρμοσμένο σενάριο — φίλτρα μενού',preset:null,goal:'Επανάληψη της ύλης που έχει επιλεγεί στο αρχικό μενού.',use:'Προσαρμογή στους στόχους του συγκεκριμένου τμήματος.'}
+};
+function teacherConfig(){
+ const id=$('teacherScenario').value,scenario=TEACHER_SCENARIOS[id]||TEACHER_SCENARIOS.first;
+ const cfg={...getCfg()};
+ if(id!=='custom'){
+  Object.assign(cfg,{verb:'both',tense:'all',mood:'all',voice:'all',kind:'all',tier:2,person:'all',number:'all',gender:'all',gramCase:'all'});
+  if(scenario.preset){const p=presets[scenario.preset];[cfg.verb,cfg.tense,cfg.mood,cfg.voice,cfg.kind,cfg.tier]=p;}
+ }
+ return {...cfg,count:Number($('teacherCount').value),taskMode:$('teacherTask').value,controlMode:'practice',teacher:true,assessment:$('teacherMode').value==='assessment',teacherScenario:id,teacherTitle:scenario.title,adaptive:false};
+}
+let teacherPreview=null;
+function refreshTeacher(){
+ const cfg=teacherConfig(),scenario=TEACHER_SCENARIOS[cfg.teacherScenario]||TEACHER_SCENARIOS.first;
+ const questions=buildQuiz(cfg);teacherPreview={cfg,questions};
+ const actual=questions.length;
+ $('teacherObjective').textContent=scenario.goal+' '+scenario.use+' Πρόταση: παρουσίαση του στόχου, ατομικές ή ομαδικές απαντήσεις και συζήτηση των λαθών μετά τη συνεδρία.';
+ $('teacherAvailability').textContent=actual?actual+' από '+cfg.count+' ζητούμενες ερωτήσεις διαθέσιμες. '+(actual<cfg.count?'Η συνεδρία θα είναι μικρότερη λόγω των φίλτρων. ':'')+'Ενδεικτικός χρόνος: '+Math.ceil(actual*0.5)+'–'+actual+' λεπτά, ανάλογα με τη συζήτηση.':'Δεν υπάρχουν κατάλληλες ερωτήσεις. Άλλαξε σενάριο, φίλτρα ή είδος άσκησης.';
+ $('teacherStart').disabled=!actual;
+ $('teacherModeNote').textContent=cfg.assessment?'Αξιολόγηση: οι σωστές απαντήσεις και η βαθμολογία εμφανίζονται μετά την ολοκλήρωση. Κάθε ερώτηση έχει ίση βαρύτητα, χωρίς ποινές ή χρονικό όριο.':'Καθοδηγούμενη εξάσκηση: άμεση ανατροφοδότηση μετά από κάθε απάντηση, με δυνατότητα συζήτησης.';
+}
+function closeTeacher(){$('teacherLayer').hidden=true;teacherPreview=null;syncModalFocus($('teacherBtn'));}
+function startTeacher(){
+ if(!teacherPreview?.questions.length)return;
+ const {cfg,questions}=teacherPreview;teacherPreview=null;
+ $('teacherLayer').hidden=true;
+ Object.assign(state,{cfg,questions,qid:0,current:null,answered:false,history:[],right:0,score:0,lives:MAX_LIVES,enemyHits:0,falls:0,playMs:0,quizMs:0,clock:0,invul:0,keys:{}});
+ getSegment(0);$('courseLabel').textContent=cfg.teacherTitle;updateHud();showQuestion();
+}
+function teacherGrade(){return state.questions.length?Math.round(state.right/state.questions.length*200)/10:0;}
+function renderTeacherReport(){
+ const teacher=!!state.cfg?.teacher;
+ $('teacherReport').hidden=!teacher;$('againBtn').hidden=teacher;
+ // Separate classroom sessions from personal adaptive exercises.
+ if(teacher){
+  $('retryMistakesBtn').hidden=true;$('adaptiveEndBtn').hidden=true;
+  $('teacherReportMeta').textContent=state.cfg.teacherTitle+' · '+(state.cfg.assessment?'Σύντομη αξιολόγηση':'Καθοδηγούμενη εξάσκηση');
+  $('teacherReportScore').textContent=state.right+'/'+state.questions.length+' σωστές · '+teacherGrade().toLocaleString('el-GR',{minimumFractionDigits:1,maximumFractionDigits:1})+'/20';
+  $('teacherReportNote').textContent='Ισότιμη μοριοδότηση ανά ερώτηση, χωρίς επιβράβευση ταχύτητας. Η αναφορά αφορά αυτή τη συνεδρία, δεν αποτελεί σταθμισμένο τεστ και δεν αποθηκεύεται στο προσωπικό ιστορικό.';
+  $('endTitle').textContent=state.cfg.assessment?'Ολοκλήρωση αξιολόγησης':'Ολοκλήρωση διδακτικής εξάσκησης';
+  $('resControlMode').textContent=state.cfg.assessment?'Αξιολόγηση':'Διδακτική εξάσκηση';
+  $('resScore').textContent=teacherGrade().toLocaleString('el-GR',{minimumFractionDigits:1,maximumFractionDigits:1})+'/20';
+ }
+}
+for(const [id,s] of Object.entries(TEACHER_SCENARIOS)){const o=document.createElement('option');o.value=id;o.textContent=s.title;$('teacherScenario').appendChild(o);}
+$('teacherBtn').onclick=()=>{$('teacherLayer').hidden=false;refreshTeacher();syncModalFocus();};
+$('teacherClose').onclick=closeTeacher;
+for(const id of ['teacherScenario','teacherMode','teacherCount','teacherTask'])$(id).addEventListener('change',refreshTeacher);
+$('teacherStart').onclick=startTeacher;
+$('teacherPrint').onclick=()=>{if(!state.cfg?.teacher||state.mode!=='end')return;$('reviewSection').hidden=false;$('showAnswersBtn').textContent='Απόκρυψη απαντήσεων';document.body.classList.add('teacher-print');try{window.print();}finally{document.body.classList.remove('teacher-print');}};
 function reset(){
  const cfg=getCfg();const questions=buildQuiz(cfg);ensureFreshOpening(questions);
  if(!questions.length){setMode('menu');updateSelections();return;}
@@ -823,8 +904,14 @@ function updateHud(){
  const progressText=answered+' από '+total+' απαντημένες ερωτήσεις';
  if(wrap.getAttribute('aria-valuetext')!==progressText)wrap.setAttribute('aria-valuetext',progressText);
 }
-function showQuestion(){state.current=state.questions[state.qid];if(!state.current){finish();return;}state.answered=false;const q=state.current;setMode('question');$('qGreek').classList.toggle('is-description',q.task==='form');$('qOptions').classList.toggle('analysis-options',q.task==='analyse');$('qType').textContent=`${state.cfg.controlMode==='practice'?'ΕΡΩΤΗΣΗ':'ΠΥΛΗ'} ${state.qid+1} ΑΠΟ ${state.questions.length} • ${q.x.verb} • ${({1:'ΒΑΣΙΚΟ',2:'ΜΕΣΑΙΟ',3:'ΠΡΟΧΩΡΗΜΕΝΟ'}[q.x.tier])}`;$('qTitle').textContent=q.task==='analyse'?'Αναγνώριση τύπου':'Σχηματισμός τύπου';$('qPrompt').textContent=q.prompt;$('qGreek').textContent=q.main;$('qFeedback').textContent='';$('nextBtn').hidden=true;$('qCountLabel').textContent='Επίλεξε μία από τις τέσσερις απαντήσεις ή πάτησε 1–4.';const target=$('qOptions');target.replaceChildren();q.choices.forEach((opt,i)=>{const b=document.createElement('button');b.className='choice';b.textContent=(i+1)+'. '+opt;b.dataset.index=i;b.addEventListener('click',()=>answer(i));target.appendChild(b);});$('qSessionStats').textContent='Σωστές: '+state.right+' · Απαντημένες: '+state.history.length+'/'+state.questions.length;syncModalFocus();}
-function answer(i){if(state.mode!=='question'||state.answered||!Number.isInteger(i)||i<0||i>=state.current.choices.length)return;const q=state.current,userAnswer=q.choices[i],right=userAnswer===q.answer;state.answered=true;state.history.push({index:state.qid+1,question:q.prompt+' '+q.main,response:userAnswer,correct:q.answer,ok:right});recordLearning(q,right);if(right){state.right++;state.score+=100;}else{state.score=Math.max(0,state.score-15);} [...$('qOptions').children].forEach((b,k)=>{b.disabled=true;if(q.choices[k]===q.answer){b.classList.add('correct');b.textContent+=' ✓ Σωστή απάντηση';}if(k===i&&!right){b.classList.add('wrong');b.textContent+=' ✗ Η επιλογή σου';}});$('qSessionStats').textContent='Σωστές: '+state.right+' · Απαντημένες: '+state.history.length+'/'+state.questions.length;$('qFeedback').textContent=right?(state.cfg.controlMode==='practice'?'Σωστά!':'Σωστά! Η πύλη άνοιξε.'):'Λανθασμένη επιλογή. Σωστή απάντηση: '+q.answer;$('nextBtn').hidden=false;$('qCountLabel').textContent=label(q.x)+' · '+rarityLabel(q.x.tier)+(q.x.variant?' (εναλλακτική μορφή)':'')+' · '+q.x.source;$('nextBtn').focus();updateHud();saveCampaign();}
+function showQuestion(){state.current=state.questions[state.qid];if(!state.current){finish();return;}state.answered=false;const q=state.current;setMode('question');$('qGreek').classList.toggle('is-description',q.task==='form');$('qOptions').classList.toggle('analysis-options',q.task==='analyse');$('qType').textContent=`${state.cfg.controlMode==='practice'?'ΕΡΩΤΗΣΗ':'ΠΥΛΗ'} ${state.qid+1} ΑΠΟ ${state.questions.length} • ${q.x.verb} • ${({1:'ΒΑΣΙΚΟ',2:'ΜΕΣΑΙΟ',3:'ΠΡΟΧΩΡΗΜΕΝΟ'}[q.x.tier])}`;$('qTitle').textContent=q.task==='analyse'?'Αναγνώριση τύπου':'Σχηματισμός τύπου';$('qPrompt').textContent=q.prompt;$('qGreek').textContent=q.main;$('qFeedback').textContent='';$('nextBtn').hidden=true;$('qCountLabel').textContent='Επίλεξε μία από τις τέσσερις απαντήσεις ή πάτησε 1–4.';const target=$('qOptions');target.replaceChildren();q.choices.forEach((opt,i)=>{const b=document.createElement('button');b.className='choice';b.textContent=(i+1)+'. '+opt;b.dataset.index=i;b.addEventListener('click',()=>answer(i));target.appendChild(b);});$('qSessionStats').textContent=(state.cfg.assessment?'':'Σωστές: '+state.right+' · ')+'Απαντημένες: '+state.history.length+'/'+state.questions.length;syncModalFocus();}
+function answer(i){if(state.mode!=='question'||state.answered||!Number.isInteger(i)||i<0||i>=state.current.choices.length)return;const q=state.current,userAnswer=q.choices[i],right=userAnswer===q.answer;state.answered=true;state.history.push({index:state.qid+1,question:q.prompt+' '+q.main,response:userAnswer,correct:q.answer,ok:right});if(!state.cfg.teacher)recordLearning(q,right);if(right){state.right++;state.score+=100;}else if(!state.cfg.teacher){state.score=Math.max(0,state.score-15);} if(state.cfg.assessment){
+  [...$('qOptions').children].forEach((b,k)=>{b.disabled=true;if(k===i){b.classList.add('selected');b.textContent+=' · Η επιλογή σου';}});
+  $('qSessionStats').textContent='Απαντημένες: '+state.history.length+'/'+state.questions.length;
+  $('qFeedback').textContent='Η απάντηση καταγράφηκε. Τα αποτελέσματα θα εμφανιστούν στο τέλος.';
+  $('qCountLabel').textContent='Συνέχισε στην επόμενη ερώτηση.';$('nextBtn').hidden=false;$('nextBtn').focus();updateHud();return;
+ }
+ [...$('qOptions').children].forEach((b,k)=>{b.disabled=true;if(q.choices[k]===q.answer){b.classList.add('correct');b.textContent+=' ✓ Σωστή απάντηση';}if(k===i&&!right){b.classList.add('wrong');b.textContent+=' ✗ Η επιλογή σου';}});$('qSessionStats').textContent='Σωστές: '+state.right+' · Απαντημένες: '+state.history.length+'/'+state.questions.length;$('qFeedback').textContent=right?(state.cfg.controlMode==='practice'?'Σωστά!':'Σωστά! Η πύλη άνοιξε.'):'Λανθασμένη επιλογή. Σωστή απάντηση: '+q.answer;$('nextBtn').hidden=false;$('qCountLabel').textContent=label(q.x)+' · '+rarityLabel(q.x.tier)+(q.x.variant?' (εναλλακτική μορφή)':'')+' · '+q.x.source;$('nextBtn').focus();updateHud();saveCampaign();}
 function next(){
  if(state.mode!=='question'||!state.answered)return;
  state.qid++;
@@ -874,6 +961,7 @@ function endRun(isDefeat,reason=''){
   }
   tr.lastChild.style.color=h.ok?'#89edbd':'#ffaca7';body.appendChild(tr);
  }
+ if(typeof renderTeacherReport==='function')renderTeacherReport();
  updateHud();
 }
 function gameOver(reason){endRun(true,reason);}
@@ -882,9 +970,9 @@ function showMenu(){saveCampaign();state.keys={};setMode('menu');updateResume();
 function togglePause(){if(state.mode==='running'){saveCampaign();setMode('pause');state.keys={};}else if(state.mode==='pause')setMode('running');}
 $('startBtn').onclick=reset;$('resumeSavedBtn').onclick=resumeCampaign;$('restartBtn').onclick=showMenu;$('pauseBtn').onclick=togglePause;$('resumeBtn').onclick=()=>setMode('running');$('newFromPause').onclick=showMenu;$('helpBtn').onclick=()=>{if(state.mode==='running')setMode('pause');else if(state.mode==='menu'){$('coverage').hidden=false;$('coverage').textContent='Κίνηση με ← / → (ή A/D), άλμα με διάστημα / ↑. Στην αυτόματη λειτουργία ο ήρωας κινείται μόνος του με προστασία από εμπόδια και περιμένει σε κάθε πύλη. Στις ερωτήσεις πάτησε 1–4. Η σειρά ανακατεύεται σε κάθε νέα παρτίδα. Στη διαδρομή υπάρχουν πραγματικά χάσματα στο έδαφος και εναλλακτικές υπερυψωμένες πλατφόρμες. Ορισμένες γαλάζιες πύλες βρίσκονται ψηλά και απαιτούν άλμα. Οι αντίπαλοι βρίσκονται αραιότερα, κινούνται πιο μακριά οριζόντια ή ανεβοκατεβαίνουν περισσότερο. Το τοπίο αλλάζει κάθε τέσσερις πύλες. Οι πρώτες πύλες έχουν απλούστερους τύπους και οι επόμενες συνθετότερους, με τυχαία σειρά μέσα σε κάθε βαθμίδα. Στην πύλη σταματά ο χρόνος της πίστας και μετρά ο χρόνος απάντησης.';}};
 $('againBtn').onclick=reset;$('endMenuBtn').onclick=showMenu;
-$('questionMenuBtn').onclick=()=>{if(state.cfg.count===-1||confirm('Η σύντομη εξάσκηση θα διακοπεί. Επιστροφή στις ρυθμίσεις;'))showMenu();};
+$('questionMenuBtn').onclick=()=>{if(state.cfg.count===-1||confirm(state.cfg.teacher?'Η διδακτική συνεδρία θα διακοπεί χωρίς τελική αναφορά. Επιστροφή στο μενού;':'Η σύντομη εξάσκηση θα διακοπεί. Επιστροφή στις ρυθμίσεις;'))showMenu();};
 $('retryMistakesBtn').onclick=()=>{
- if(state.mode!=='end')return;
+ if(state.mode!=='end'||state.cfg.teacher)return;
  const questions=state.history.filter(h=>!h.ok).map(h=>state.questions[h.index-1]).filter(Boolean).map(q=>({...q,choices:shuffle([...q.choices])}));
  if(!questions.length)return;
  const cfg={...state.cfg,count:questions.length,controlMode:'practice'};
@@ -917,6 +1005,12 @@ populateTableFilters();
 $('exportBankBtn').onclick=()=>{const a=[['Ρήμα','Χρόνος','Φωνή','Έγκλιση / Τύπος','Πρόσωπο','Αριθμός','Γένος','Πτώση','Τύπος','Επίπεδο','Σημειώσεις','Πηγή'],...rows.map(x=>[x.verb,x.tense,x.voice,x.mood,x.person||'',x.number||'',x.gender||'',x.gramCase||'',x.form,rarityLabel(x.tier),x.note||'',x.source])];downloadCsv(a,'super-filologos-pliris-klisi-v3.csv');};
 function downloadCsv(a,name){const enc=s=>'"'+String(s).replaceAll('"','""')+'"';const csv='\ufeff'+a.map(r=>r.map(enc).join(';')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1500);}
 $('csvBtn').onclick=()=>{
+ if(state.cfg.teacher){
+  const data=[['Διδακτική συνεδρία',state.cfg.teacherTitle],['Τρόπος',state.cfg.assessment?'Σύντομη αξιολόγηση':'Καθοδηγούμενη εξάσκηση'],['Ερωτήσεις',state.questions.length],['Σωστές',state.right],['Βαθμός /20',teacherGrade().toLocaleString('el-GR',{minimumFractionDigits:1,maximumFractionDigits:1})],['Χρόνος απαντήσεων',fmt(state.quizMs)],[],['Α/Α','Ρήμα','Χρόνος','Έγκλιση/τύπος','Φωνή','Ερώτηση','Απάντηση','Σωστή απάντηση','Ορθότητα']];
+  for(const h of state.history){const x=state.questions[h.index-1]?.x;data.push([h.index,x?.verb||'',x?.tense||'',x?.mood||'',x?.voice||'',h.question,h.response,h.correct,h.ok?'Σωστό':'Λάθος']);}
+  data.push([],['Κατηγορία','Φαινόμενο','Απαντήσεις','Σωστές','Επιτυχία']);for(const [field,title] of Object.entries(LEARNING_FIELDS))for(const a of aggregateLearning(sessionEntries(),field))data.push([title,a.name,a.attempts,a.correct,Math.round(a.correct/a.attempts*100)+'%']);
+  downloadCsv(data,'super-filologos-didaktiki-synedria.csv');return;
+ }
  const summary=[
   ['Στατιστικά παρτίδας',''],
   ['Τρόπος κίνησης',state.cfg.controlMode==='practice'?'Μόνο γραμματική':state.cfg.controlMode==='auto'?'Αυτόματη':'Χειροκίνητη'],

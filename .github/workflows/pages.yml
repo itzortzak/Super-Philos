@@ -3,6 +3,8 @@ name: Validate and release Super Φιλόλογος
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -43,14 +45,22 @@ jobs:
           node tests/lives.mjs
           node tests/physics.mjs
 
+      - name: Browser regression tests
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+          node tests/browser.mjs
+
       - name: Package release
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         shell: bash
         run: |
           set -euo pipefail
           version="$(cat VERSION)"
-          zip -9 "Super_Philos_v${version}_complete.zip" index.html README.md RELEASE_NOTES.md PHILOLOGICAL_AUDIT.md morphology_audit.csv VERSION tests/smoke.mjs tests/physics.mjs tests/grammar-description.mjs tests/lives.mjs
+          zip -9 "Super_Philos_v${version}_complete.zip" index.html README.md RELEASE_NOTES.md PHILOLOGICAL_AUDIT.md morphology_audit.csv VERSION tests/smoke.mjs tests/physics.mjs tests/grammar-description.mjs tests/lives.mjs tests/browser.mjs
 
       - name: Publish GitHub Release and version tag
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}

@@ -53,17 +53,33 @@ try{
  }
  await page.setViewportSize({width:390,height:844});
  assert.equal(await page.locator('#countSel').inputValue(),'16');
+ assert.equal(await page.locator('#adaptiveMenuBtn').isDisabled(),true);
+ await click('learningBtn');await assertModal('learningLayer');await assertFocus('learningTitle');assert.match(await page.locator('#learningRows').textContent(),/Δεν υπάρχουν/);await page.keyboard.press('Escape');await assertFocus('learningBtn');
  await select('chapterSel','first');await select('countSel','12');await select('controlModeSel','practice');
  await click('startBtn');await visible('questionLayer');await assertModal('questionLayer');await assertFocus('qTitle');
  const count=await page.evaluate(()=>state.questions.length);assert.equal(count,12);
+ const missedId=await page.evaluate(()=>state.current.x._id);
  await answer(false);await assertFocus('nextBtn');assert.match(await page.locator('#qSessionStats').textContent(),/Απαντημένες: 1\/12/);assert.match(await page.locator('#qOptions .wrong').textContent(),/Η επιλογή σου/);assert.equal(await page.locator('.progresswrap').getAttribute('aria-valuenow'),'8');await click('nextBtn');await assertFocus('qTitle');
  for(let i=1;i<count;i++){await answer(true);await click('nextBtn');}
  await visible('endLayer');await assertModal('endLayer');await assertFocus('endTitle');assert.equal(await page.locator('#resCorrect').textContent(),'11/12');
+ assert.match(await page.locator('#sessionAnalysis').textContent(),/11/);
+ assert.equal(await page.locator('#adaptiveEndBtn').isVisible(),true);
+ assert.deepEqual(await page.evaluate(()=>adaptiveQuiz(state.cfg).map(q=>q.x._id)),[missedId]);
  await click('retryMistakesBtn');await visible('questionLayer');
  assert.equal(await page.evaluate(()=>state.questions.length),1);
  await answer(true);await click('nextBtn');await visible('endLayer');
  assert.equal(await page.locator('#resCorrect').textContent(),'1/1');
  assert.equal(await page.locator('#retryMistakesBtn').isVisible(),false);
+ // A correct retry counts as one new attempt; the recent error remains eligible.
+ assert.deepEqual(await page.evaluate(()=>learningTotalsFor(cumulativeEntries())),{attempts:13,correct:12});
+ await click('endMenuBtn');await click('learningBtn');await assertModal('learningLayer');
+ for(const field of ['verb','tense','mood','voice','kind']){await select('learningGroup',field);assert.ok(await page.locator('#learningRows tbody tr').count()>0);}
+ await click('learningClose');await assertFocus('learningBtn');
+ await select('chapterSel','supplement');assert.equal(await page.locator('#adaptiveMenuBtn').isDisabled(),true);
+ await select('chapterSel','first');assert.equal(await page.locator('#adaptiveMenuBtn').isDisabled(),false);
+ await click('adaptiveMenuBtn');await visible('questionLayer');assert.equal(await page.evaluate(()=>state.cfg.adaptive),true);assert.equal(await page.evaluate(()=>state.cfg.controlMode),'practice');assert.deepEqual(await page.evaluate(()=>state.questions.map(q=>q.x._id)),[missedId]);
+ await answer(true);await click('nextBtn');await visible('endLayer');
+ assert.deepEqual(await page.evaluate(()=>learningTotalsFor(cumulativeEntries())),{attempts:14,correct:13});
  // Complete-course checkpoint saved after answering, before pressing Continue.
  await click('endMenuBtn');await select('countSel','all');await select('controlModeSel','practice');
  await click('startBtn');await answer(true);
@@ -71,6 +87,7 @@ try{
  assert.equal(await page.evaluate(()=>state.qid),1);
  assert.equal(await page.evaluate(()=>state.history.length),1);
  assert.equal(await page.evaluate(()=>state.right),1);
+ assert.deepEqual(await page.evaluate(()=>learningTotalsFor(cumulativeEntries())),{attempts:15,correct:14});
  assert.match(await page.locator('#qType').textContent(),/ΕΡΩΤΗΣΗ 2 ΑΠΟ/);
  await click('questionMenuBtn');await visible('startLayer');
  // Manual and automatic mode smoke checks.
@@ -83,6 +100,11 @@ try{
  await answer(true);await click('nextBtn');
  assert.equal(await page.evaluate(()=>state.qid),1);
  assert.equal(await page.evaluate(()=>state.lives),7);
+ await page.once('dialog',d=>d.accept());await click('questionMenuBtn');await visible('startLayer');
+ await click('learningBtn');await assertModal('learningLayer');
+ assert.deepEqual(await page.evaluate(()=>learningTotalsFor(cumulativeEntries())),{attempts:16,correct:15});
+ await page.once('dialog',d=>d.accept());await click('learningClear');assert.match(await page.locator('#learningRows').textContent(),/Δεν υπάρχουν/);
+ await page.reload();await visible('startLayer');assert.equal(await page.evaluate(()=>Object.keys(learningItems).length),0);
  assert.deepEqual(errors,[]);
- console.log('PASS: mobile viewport, direct practice, retry, checkpoint reload, manual movement, automatic movement.');
+ console.log('PASS: mobile viewport, direct practice, retry, checkpoint reload, manual movement, automatic movement, learning analytics, adaptive filters, local history and deletion.');
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}

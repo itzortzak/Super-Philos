@@ -22,3 +22,34 @@ const distinct=get({verb:'λύω',tense:'Αόριστος',voice:'Ενεργητ
 assert.equal(quizFor(distinct,rows,{...cfg,taskMode:'analyse'}).task,'analyse');
 assert.ok(html.includes('analysis-options')&&html.includes('is-description'));
 console.log('PASS: 956 grammatical descriptions, all four sample strings, recognition/form questions and ambiguity-safe choices.');
+
+const corrections=['λυομένους','λυσομένους','λυσαμένους','λυθησομένους','λελυσομένους','ἐσομένους','γενομένους'];
+const plural=rows.filter(x=>x.gramCase==='Αιτιατική'&&x.gender==='Αρσενικό'&&x.number==='Πληθυντικός'&&x.form.endsWith('μένους'));
+assert.deepEqual(plural.map(x=>x.form).sort(),[...corrections,'λελυμένους'].sort());
+const byLabel=new Map();
+for(const x of rows){
+ if(!byLabel.has(label(x)))byLabel.set(label(x),new Set());
+ byLabel.get(label(x)).add(x.form);
+}
+let traps=0,recognition=0;
+for(const x of rows){
+ const valid=byLabel.get(label(x));
+ const rivals=rows.filter(y=>y.kind===x.kind&&y.verb===x.verb&&y.tier<=x.tier&&y.form!==x.form&&valid.has(y.form)&&label(y)!==label(x));
+ if(rivals.length)traps++;
+ const q=quizFor(x,rivals.length?rivals:rows,{...cfg,taskMode:'form'});
+ assert.equal(q.choices.length,4);
+ assert.deepEqual(q.choices.filter(s=>valid.has(s)),[x.form]);
+ const analyses=new Set(rows.filter(y=>y.form===x.form&&y.verb===x.verb).map(label));
+ const r=quizFor(x,rows,{...cfg,taskMode:'analyse',count:16});
+ if(analyses.size>1)assert.equal(r,null);
+ else {recognition++;assert.equal(r.task,'analyse');assert.deepEqual(r.choices.filter(s=>analyses.has(s)),[label(x)]);}
+}
+assert.equal(traps,6);
+const learn=js.slice(js.indexOf('function learningKey('),js.indexOf('let learningItems='));
+const {cleanLearning,legacyLearningKeys}=new Function('rows',learn+';return {cleanLearning,legacyLearningKeys}')(rows);
+assert.equal(legacyLearningKeys.size,14);
+for(const [previous,current] of legacyLearningKeys){
+ const record={attempts:2,correct:1,lastRight:true,lastAt:1,recent:[false,true]};
+ assert.deepEqual(cleanLearning({version:1,items:{[previous]:record}})[current],record);
+}
+console.log({forms:rows.length,recognition,ambiguous:rows.length-recognition,traps});
